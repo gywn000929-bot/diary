@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>효주의 하루 다이어리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2f2d3a; --sky:#cfeafb; --mint:#d7f0d2; --pink:#f0647e; --blue:#3a8fd0;
+    --yellow:#ffd84d; --paper:#fffefb; --grid:#8fd0e6; --muted:#8a8796;
+    --tab1:#dcebfa; --tab2:#e3dcf7; --tab3:#fff1b3; --tab4:#ffdbe6; --tab5:#dff2cf; --tab6:#cfe7f7;
+    --tab7:#dcdcf7; --tab8:#cdeeee; --tab9:#ffe2c2; --tab10:#ffd6cc; --tab11:#fff0c8; --tab12:#dbe7f7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(circle,#fff 3px,transparent 3.5px) 0 0/90px 90px, linear-gradient(180deg,var(--sky),#e6f6fb 55%,var(--mint));
+    display:flex;justify-content:center;padding:28px 12px 40px}
+  .book{position:relative;width:min(760px,100%);}
+  .page{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:14px;min-height:900px;margin-right:52px;position:relative;z-index:2}
+  .inner{border:2px dashed #b9dcef;border-radius:20px;padding:10px 22px 22px;min-height:868px;display:flex;flex-direction:column}
+  nav.top{display:flex;gap:6px;flex-wrap:wrap}
+  nav.top button{border:0;background:none;font:500 13px "Noto Sans KR";color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer}
+  nav.top button.on{background:var(--ink);color:#fff}
+  .tabs{position:absolute;right:0;top:36px;display:flex;flex-direction:column;gap:8px;z-index:1}
+  .tabs button{width:62px;height:54px;border:2.5px solid var(--ink);border-left:0;border-radius:0 14px 14px 0;font:700 15px "Noto Sans KR";color:#555;cursor:pointer;padding-left:10px}
+  .tabs button.on{background:#fff!important;color:var(--blue);width:70px}
+  footer{margin-top:auto;padding-top:18px;text-align:center;letter-spacing:.3em;font:700 12px "Noto Sans KR";color:var(--blue)}
+  h1{font-family:"Jua",sans-serif;font-weight:400;margin:10px 0 0}
+  .card{border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;background:#fff}
+  .pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 16px;font:700 13px "Noto Sans KR";color:#fff}
+  .p-pink{background:var(--pink)} .p-blue{background:var(--blue)} .p-yellow{background:var(--yellow);color:var(--ink)}
+  .mascot{width:92px;height:auto}
+  .head{display:flex;justify-content:space-between;align-items:flex-start}
+  /* month */
+  .bignum{font:700 86px/1 "Jua";color:var(--blue);margin-right:10px}
+  .monthhead{display:flex;align-items:flex-end;margin:14px 0 10px}
+  .monthhead b{display:block;color:var(--blue);font-size:19px;letter-spacing:.04em}
+  .monthhead small{color:var(--muted)}
+  .dow,.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+  .dow div{font:700 12px "Noto Sans KR";color:var(--muted);padding:6px 0}
+  .dow div:first-child{color:var(--pink)} .dow div:last-child{color:var(--blue)}
+  .calwrap{border:2.5px solid var(--blue);border-radius:16px;overflow:hidden}
+  .cal div{min-height:84px;border-bottom:1.5px solid #9fcbe8;border-right:1px solid #d6eaf6;padding:8px 4px;font:700 17px "Noto Sans KR";color:#666;position:relative}
+  .cal div:nth-child(7n){border-right:0}
+  .cal .sun{color:var(--pink)} .cal .sat{color:var(--blue)}
+  .cal .has{cursor:pointer;background:#fff7fa}
+  .cal .has:hover{background:#ffeef4}
+  .cal .has::after{content:attr(data-t);display:block;font:500 10.5px "Noto Sans KR";color:var(--pink);margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .cal .today span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffd3de;color:var(--pink)}
+  .goal{margin-top:16px;background:#fff8d6;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .goal h3{font:400 18px "Gaegu";font-weight:700;color:var(--blue);margin:0}
+  .goal p{margin:4px 0 0;font:400 19px "Gaegu"}
+  /* day */
+  .dayhead{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .dnum{font:700 72px/1 "Jua";color:var(--pink);display:flex;align-items:flex-start;gap:12px}
+  .dnum small{display:block;font:700 17px "Noto Sans KR";margin-top:6px}
+  .dnum em{display:block;font:400 12px "Noto Sans KR";color:var(--muted);font-style:normal}
+  .weather{display:flex;align-items:center;gap:8px;font:700 13px "Noto Sans KR";color:var(--muted)}
+  .weather span{width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:18px;opacity:.35;background:#fff}
+  .weather span.on{opacity:1;box-shadow:0 0 0 4px #ffd3de;background:#fff5f8}
+  .arrows{margin:8px 0 0 92px;display:flex;gap:6px}
+  .arrows button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#ffd3de;cursor:pointer;font-weight:700}
+  .arrows button:disabled{opacity:.3;cursor:default}
+  .titlebox{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .titlebox .t{flex:1;border-bottom:1.5px solid #e4e4ea;font:700 22px "Gaegu";padding:2px 4px}
+  .drawbox{margin-top:12px;min-height:210px;position:relative}
+  .drawbox h4{margin:0 0 8px;font:700 15px "Gaegu";color:var(--blue)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{border:2px solid var(--ink);border-radius:14px;padding:6px 12px;font:400 18px "Gaegu";background:#fff}
+  .tag b{font-family:"Noto Sans KR";font-size:11px;display:block;color:var(--muted)}
+  .drawbox .mascot{position:absolute;right:12px;bottom:10px;width:74px}
+  .manuscript{margin-top:12px;padding:10px}
+  .grid{display:grid;grid-template-columns:repeat(15,1fr);border-top:1.5px solid var(--grid);border-left:1.5px solid var(--grid)}
+  .grid i{aspect-ratio:1;border-right:1.5px solid var(--grid);border-bottom:1.5px solid var(--grid);display:grid;place-items:center;font:400 clamp(14px,2.6vw,22px) "Gaegu";font-style:normal}
+  .grid i:nth-child(15n+8){border-left:1.5px solid var(--grid)}
+  .empty{font:400 20px "Gaegu";color:var(--muted);text-align:center;padding:40px 0}
+  /* list */
+  .list a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px;margin-top:10px}
+  .list a:hover{background:#fff5f8}
+  .list .d{font:700 30px "Jua";color:var(--pink);width:48px;text-align:center}
+  .list .d.sat{color:var(--blue)}
+  .list b{font:700 21px "Gaegu"}
+  .list small{display:block;color:var(--muted);font-size:12px}
+  @media (max-width:600px){.page{margin-right:40px;padding:8px}.inner{padding:8px 12px 16px}.tabs button{width:46px;height:44px;font-size:12px}.tabs button.on{width:52px}.cal div{min-height:58px;font-size:14px}.bignum{font-size:60px}.dnum{font-size:54px}.mascot{width:64px}.weather span{width:30px;height:30px;font-size:14px}.arrows{margin-left:60px}}
+</style>
+</head>
+<body>
+<div class="book">
+  <div class="tabs" id="tabs"></div>
+  <div class="page"><div class="inner">
+    <nav class="top" id="nav"></nav>
+    <main id="main"></main>
+    <footer>HAPPY DAYS</footer>
+  </div></div>
+</div>
+
+<!-- 일기 데이터: build.py가 entries/*.md 를 읽어 이 블록을 채워요 -->
+<script id="diary-data" type="application/json">/*DIARY_DATA*/</script>
+<script>
+const DATA = JSON.parse(document.getElementById('diary-data').textContent).filter(e=>e.title||e.body).sort((a,b)=>a.date.localeCompare(b.date));
+const BY = Object.fromEntries(DATA.map(e=>[e.date,e]));
+const DOW = ['일','월','화','수','목','금','토'];
+const WEATHER = {sunny:'☀️',cloudy:'☁️',rain:'🌧️',snow:'❄️'};
+const pad = n=>String(n).padStart(2,'0');
+const ymd = d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const kstToday = ()=>ymd(new Date(Date.now()+ (9*60+new Date().getTimezoneOffset())*60000));
+const parse = s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+
+// 오리지널 마스코트: 볼이 빨간 구름 '몽글이'
+const MASCOT = (c='#fff')=>`<svg class="mascot" viewBox="0 0 120 96" aria-hidden="true"><path d="M28 78c-14 0-22-9-21-20 1-10 9-17 19-16 2-15 15-26 31-25 13 1 23 9 27 21 3-1 6-2 9-1 12 1 20 11 19 22-1 11-10 19-22 19z" fill="${c}" stroke="#2f2d3a" stroke-width="4" stroke-linejoin="round"/><circle cx="48" cy="52" r="4.5" fill="#2f2d3a"/><circle cx="74" cy="52" r="4.5" fill="#2f2d3a"/><ellipse cx="38" cy="62" rx="7" ry="4.5" fill="#ffb3c4"/><ellipse cx="84" cy="62" rx="7" ry="4.5" fill="#ffb3c4"/><path d="M56 60q5 6 10 0" fill="none" stroke="#2f2d3a" stroke-width="3.5" stroke-linecap="round"/><path d="M98 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#2f2d3a" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
+let state = {view:'month', year:null, month:null, date:null};
+
+function go(s){ Object.assign(state,s); location.hash = state.view==='day'?`day/${state.date}`:state.view==='month'?`month/${state.year}-${pad(state.month)}`:state.view; render(); }
+
+function render(){
+  document.getElementById('nav').innerHTML = [['month','월간'],['day','하루'],['list','모아보기']].map(([v,l])=>`<button class="${state.view===v?'on':''}" onclick="navTo('${v}')">${l}</button>`).join('');
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = Array.from({length:12},(_,i)=>`<button style="background:var(--tab${i+1})" class="${state.month===i+1&&state.view==='month'?'on':''}" onclick="go({view:'month',month:${i+1}})">${i+1}</button>`).join('');
+  const m = document.getElementById('main');
+  if(state.view==='month') m.innerHTML = monthView();
+  else if(state.view==='day') m.innerHTML = dayView();
+  else m.innerHTML = listView();
+  window.scrollTo({top:0});
+}
+function navTo(v){
+  if(v==='day'){ const d = state.date || (DATA.at(-1)||{}).date || kstToday(); const dt=parse(d); go({view:'day',date:d,year:dt.getFullYear(),month:dt.getMonth()+1}); }
+  else go({view:v});
+}
+
+function monthView(){
+  const {year:y, month:mo} = state;
+  const first = new Date(y,mo-1,1), days = new Date(y,mo,0).getDate(), today = kstToday();
+  let cells = '';
+  for(let i=0;i<first.getDay();i++) cells+='<div></div>';
+  for(let d=1; d<=days; d++){
+    const key=`${y}-${pad(mo)}-${pad(d)}`, e=BY[key], w=(first.getDay()+d-1)%7;
+    cells += `<div class="${w===0?'sun':w===6?'sat':''} ${e?'has':''} ${key===today?'today':''}" ${e?`data-t="${esc(e.title||'일기')}" onclick="go({view:'day',date:'${key}'})"`:''}><span>${d}</span></div>`;
+  }
+  const n = DATA.filter(e=>e.date.startsWith(`${y}-${pad(mo)}`)).length;
+  const EN = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  return `
+  <div class="monthhead"><span class="bignum">${mo}</span><div><b>${EN[mo-1]}</b><small>${y}년 ${mo}월 · 일기 ${n}편</small></div>
+    <div style="margin-left:auto;display:flex;gap:6px;align-self:center" class="arrows"><button onclick="shiftMonth(-1)">‹</button><button onclick="shiftMonth(1)">›</button></div></div>
+  <div class="dow">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(d=>`<div>${d}</div>`).join('')}</div>
+  <div class="calwrap"><div class="cal">${cells}</div></div>
+  <div class="card goal"><div><h3>이번 달 한 줄</h3><p>${n?`벌써 ${n}일이나 기록했어요. 잘하고 있어요!`:'날짜를 누르면 그날의 일기로 가요.'}</p></div>${MASCOT('#e9f4ff')}</div>`;
+}
+function shiftMonth(k){ let m=state.month+k, y=state.year; if(m<1){m=12;y--} if(m>12){m=1;y++} go({view:'month',year:y,month:m}); }
+
+function dayView(){
+  const key = state.date, e = BY[key], dt = parse(key), w = dt.getDay();
+  const idx = DATA.findIndex(x=>x.date===key);
+  const prev = idx>0?DATA[idx-1].date:null, next = idx>=0&&idx<DATA.length-1?DATA[idx+1].date:null;
+  const color = w===6?'var(--blue)':'var(--pink)';
+  const text = e ? (e.body||'').replace(/\s*\n\s*/g,' ').trim() : '';
+  const chars = [...text];
+  const cells = Math.max(105, Math.ceil(chars.length/15)*15);
+  const grid = Array.from({length:cells},(_,i)=>`<i>${chars[i]?esc(chars[i]):''}</i>`).join('');
+  const tags = e ? [['기분',e.mood],['고마운 것',e.thanks],['내일 기대',e.tomorrow]].filter(t=>t[1]).map(([k,v])=>`<div class="tag"><b>${k}</b>${esc(v)}</div>`).join('') : '';
+  return `
+  <div class="dayhead">
+    <div class="dnum" style="color:${color}"><span onclick="go({view:'month',year:${dt.getFullYear()},month:${dt.getMonth()+1}})" style="cursor:pointer" title="월간으로">${dt.getDate()}</span><div><small style="color:${color}">${DOW[w]}요일</small><em>${dt.getFullYear()}. ${dt.getMonth()+1}. ${dt.getDate()}</em></div></div>
+    <div class="weather">날씨 ${Object.entries(WEATHER).map(([k,v])=>`<span class="${e&&e.weather===k?'on':''}">${v}</span>`).join('')}</div>
+  </div>
+  <div class="arrows"><button ${prev?'':'disabled'} onclick="go({view:'day',date:'${prev}'})">‹</button><button ${next?'':'disabled'} onclick="go({view:'day',date:'${next}'})">›</button></div>
+  <div class="card titlebox"><span class="pill p-pink">제목</span><div class="t">${e?esc(e.title||''):''}</div></div>
+  <div class="card drawbox"><h4>오늘의 조각들</h4>${tags?`<div class="tags">${tags}</div>`:`<div class="empty" style="padding:30px 0">${e?'':'이 날은 아직 비어 있어요'}</div>`}${MASCOT(w===6?'#e9f4ff':'#fff0f4')}</div>
+  <div class="card manuscript">${e&&text?`<div class="grid">${grid}</div>`:`<div class="grid">${grid}</div><div class="empty">오늘 밤 질문에 답하면 여기가 채워져요 ✏️</div>`}</div>`;
+}
+function listView(){
+  if(!DATA.length) return `<h1>모아보기</h1><div class="empty">아직 일기가 없어요</div>`;
+  return `<div class="head"><h1 style="font-size:38px;color:var(--blue)">모아보기</h1>${MASCOT()}</div><div class="list">`+
+    DATA.slice().reverse().map(e=>{const dt=parse(e.date);return `<a class="card" href="#day/${e.date}"><span class="d ${dt.getDay()===6?'sat':''}">${dt.getDate()}</span><div><small>${e.date.replace(/-/g,'. ')} ${DOW[dt.getDay()]}요일 ${WEATHER[e.weather]||''}</small><b>${esc(e.title||'제목 없음')}</b></div></a>`}).join('')+'</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function fromHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const latest = (DATA.at(-1)||{}).date || kstToday(), lt = parse(latest);
+  let m;
+  if((m=h.match(/^day\/(\d{4}-\d\d-\d\d)$/))){ const d=parse(m[1]); state={view:'day',date:m[1],year:d.getFullYear(),month:d.getMonth()+1}; }
+  else if((m=h.match(/^month\/(\d{4})-(\d\d)$/))) state={view:'month',year:+m[1],month:+m[2],date:state.date};
+  else if(h==='list') state={...state,view:'list',year:state.year||lt.getFullYear(),month:state.month||lt.getMonth()+1};
+  else state={view:'month',year:lt.getFullYear(),month:lt.getMonth()+1,date:latest};
+  render();
+}
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body>
+</html>
