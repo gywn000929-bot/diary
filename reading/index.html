@@ -95,25 +95,26 @@ function libraryView(){
   const l=D.looking_for;
   return shelves().map(s=>{const bs=D.books.filter(b=>(b.shelf||'그 밖의 책')===s);
     return `<section class="shelf" style="--dot:${tone(bs[0])[1]}"><h2><i></i>${esc(s)} <span>${bs.length}권</span></h2><div class="row">${bs.map(b=>{
-      const q=D.quotes.filter(x=>x.book===b.id).length,r=D.reviews.some(x=>x.book===b.id);
-      const has=[r?'독후감':'',q?`문장 ${q}개`:''].filter(Boolean).join(', ');
+      const q=D.quotes.filter(x=>x.book===b.id&&x.kind!=='saved').length,z=D.quotes.filter(x=>x.book===b.id&&x.kind==='saved').length,r=D.reviews.some(x=>x.book===b.id);
+      const has=[b.status||'',r?'독후감':'',q?`문장 ${q}개`:z?`찾아 둔 대사 ${z}개`:''].filter(Boolean).join(', ');
       return `<a href="#book/${esc(b.id)}" aria-label="${esc(b.title)}, ${esc(b.author)}">${cover(b)}<p>${esc(b.author)}</p>${has?`<p>${has}</p>`:''}</a>`}).join('')}</div></section>`}).join('')+
   (l?`<section class="look"><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><small>${esc(l.about)}</small></section>`:'');
 }
 function quoteList(){
   const m=D.quotes.filter(q=>!word||norm(q.text+q.source+q.note).includes(norm(word)));
-  return [['found','작품과 명언에서',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.']].map(([k,t,n])=>{
+  return [['found','작품과 명언에서',''],['mine','내가 쓴 문장',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.'],['saved','찾아 둔 문장','찾아 달라고 해서 모아 둔 문장이에요. 아직 고르기 전이라, 마음에 드는 걸 알려 주면 위로 옮겨요. 뜻을 살려 옮긴 말이라 출간된 번역과 다를 수 있어요.']].map(([k,t,n])=>{
     const x=m.filter(q=>q.kind===k);return x.length?`<section class="sec"><h2>${t}</h2>${n?`<p class="hint">${n}</p>`:''}${x.map(q=>quote(q)).join('')}</section>`:''}).join('')||'<p class="empty">찾는 문장이 없어요. 다른 단어로 검색해 보세요.</p>';
 }
 const quotesView=()=>`<input type="search" id="search" placeholder="문장, 출처 검색" aria-label="문장 검색" value="${esc(word)}"><p class="hint" style="margin-top:10px">문장을 누르면 복사돼요.</p><div id="ql">${quoteList()}</div>`;
 const reviewsView=()=>D.reviews.map(r=>{const b=bk(r.book);return `<a class="rv" href="#book/${esc(r.book)}">${cover(b)}<div><h2>${esc(b.title)}</h2><p>${by(b,r.added)}</p><p>${esc(r.parts[0].text[0])}</p></div></a>`}).join('');
 function bookView(){
-  const b=bk(book),qs=D.quotes.filter(q=>q.book===book),rs=D.reviews.filter(r=>r.book===book);
-  return `<a class="back" href="#library">서재로 돌아가기</a><div class="bk">${cover(b)}<div><h1>${esc(b.title)}</h1><p>${by(b,b.added)}</p></div></div>
+  const b=bk(book),qs=D.quotes.filter(q=>q.book===book&&q.kind!=='saved'),zs=D.quotes.filter(q=>q.book===book&&q.kind==='saved'),rs=D.reviews.filter(r=>r.book===book);
+  return `<a class="back" href="#library">서재로 돌아가기</a><div class="bk">${cover(b)}<div><h1>${esc(b.title)}</h1><p>${by(b,b.status||b.added)}</p></div></div>
   ${b.said?`<p class="memo">“${esc(b.said)}”</p>`:''}${b.note?`<p class="memo">${esc(b.note)}</p>`:''}
   ${rs.length?`<section class="sec"><h2>독후감</h2>${rs.map(r=>`${r.note?`<p class="hint">${esc(r.note)}</p>`:''}${r.parts.map(p=>`<div class="part">${p.label?`<h3>${esc(p.label)}</h3>`:''}${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')}`).join('')}</section>`:''}
   ${qs.length?`<section class="sec"><h2>문장</h2>${qs.map(q=>quote(q,false)).join('')}</section>`:''}
-  ${qs.length||rs.length?'':'<p class="empty hint">문장이나 독후감을 더하면 여기에 쌓여요.</p>'}`;
+  ${zs.length?`<section class="sec"><h2>찾아 둔 대사</h2><p class="hint">아직 고르기 전이에요. 뜻을 살려 옮긴 말이라 책과 다를 수 있어요.</p>${zs.map(q=>quote({...q,source:q.source.split(', ').pop()})).join('')}</section>`:''}
+  ${qs.length||rs.length||zs.length?'':'<p class="empty hint">문장이나 독후감을 더하면 여기에 쌓여요.</p>'}`;
 }
 function render(){
   $('nav').innerHTML=VIEWS.map(([v,l])=>`<a href="#${v}" ${!book&&view===v?'aria-current="page"':''}>${l}</a>`).join('');
