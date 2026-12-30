@@ -5,159 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>효주의 독서 노트</title>
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='4' fill='%231f3a5f'/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="독서 노트">
-<meta name="theme-color" content="#cfeafb">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
 <style>
-  :root{
-    --ink:#2f2d3a; --sky:#cfeafb; --mint:#d7f0d2; --pink:#d93f5c; --blue:#2577b5;
-    --yellow:#ffd84d; --paper:#fffefb; --grid:#8fd0e6; --muted:#5f5c6c;
-    --c0:#dcebfa; --c1:#ffdbe6; --c2:#fff1b3; --c3:#dff2cf; --c4:#e3dcf7; --c5:#ffe2c2; --c6:#cdeeee; --c7:#ffd6cc;
-    --sans:"Noto Sans KR",system-ui,sans-serif; --hand:"Gaegu","Noto Sans KR",sans-serif; --round:"Jua","Noto Sans KR",sans-serif;
-  }
+  :root{--navy:#1f3a5f;--ink:#111;--sub:#45443f;--line:#e4e1d9;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif}
   *{box-sizing:border-box;min-width:0}
   html{color-scheme:light;-webkit-text-size-adjust:100%}
-  body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
-    background:radial-gradient(circle,#fff 3px,transparent 3.5px) 0 0/90px 90px, linear-gradient(180deg,var(--sky),#e6f6fb 55%,var(--mint));
-    display:flex;justify-content:center;padding:28px 12px 40px}
+  body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
   button,input{font:inherit;color:inherit}
-  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-  p{margin:0}
-  .book{position:relative;width:min(760px,100%)}
-  .page{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:14px;min-height:900px;margin-right:52px;position:relative;z-index:2}
-  .inner{border:2px dashed #b9dcef;border-radius:20px;padding:10px 22px 22px;min-height:868px;display:flex;flex-direction:column}
-  nav.top{display:flex;gap:4px;flex-wrap:wrap}
-  nav.top button{border:0;background:none;font:500 14px var(--sans);color:var(--muted);padding:9px 13px;border-radius:999px;cursor:pointer}
-  nav.top button.on{background:var(--ink);color:#fff}
-  .tabs{position:absolute;right:0;top:36px;display:flex;flex-direction:column;gap:8px;z-index:1}
-  .tabs button{width:62px;height:54px;border:2.5px solid var(--ink);border-left:0;border-radius:0 14px 14px 0;font:700 14px var(--sans);cursor:pointer;padding:0 2px 0 8px}
-  .tabs button.on{background:#fff!important;color:var(--blue);width:70px}
-  footer{margin-top:auto;padding-top:28px;text-align:center;font:400 16px var(--round);color:var(--blue)}
-  h1,h2{font-family:var(--round);font-weight:400;margin:0}
-  .card{border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;background:#fff;margin-top:14px}
-  .pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font:700 13px/1.6 var(--sans);color:#fff;white-space:nowrap;flex:none}
-  .p-pink{background:var(--pink)} .p-blue{background:var(--blue)} .p-yellow{background:var(--yellow);color:var(--ink)}
-  .head{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
-  .head h1{font-size:38px;line-height:1.2;color:var(--blue)}
-  .head p{color:var(--muted);font-size:14px;margin-top:4px}
-  .goal{background:#fff8d6;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .goal h2{font:700 19px var(--hand);color:var(--blue)}
-  .goal p{margin-top:4px;font:400 20px/1.45 var(--hand)}
-  .goal small{display:block;margin-top:4px;font-size:13px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p{margin:0}
+  :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding-top:12px;padding-bottom:10px}
+  header .name{font-size:18px;font-weight:700}
+  nav{display:flex;gap:4px;margin:0 -4px}
+  nav a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:15px}
+  nav a[aria-current]{background:var(--navy);color:#fff}
+  main{padding-top:4px;padding-bottom:80px}
+  /* 서재 */
+  .shelf{margin-top:30px}
+  .shelf h2{display:flex;align-items:center;gap:9px;font-size:17px}
+  .shelf h2 i{width:11px;height:11px;border-radius:50%;background:var(--dot)}
+  .shelf h2 span{font-weight:400;font-size:15px;color:var(--sub)}
+  .row{display:flex;gap:14px;overflow-x:auto;margin:14px -20px 0;padding:3px 20px 6px;scroll-snap-type:x proximity;scroll-padding:20px}
+  .row a{flex:0 0 152px;scroll-snap-align:start}
+  .cover{display:flex;align-items:flex-end;height:204px;padding:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;font-size:18px;font-weight:700;line-height:1.35}
+  .row a:hover .cover{border-color:var(--navy)}
+  .row p{font-size:15px;color:var(--sub);margin-top:9px;line-height:1.45}
+  .row p+p{font-size:14px;margin-top:2px}
+  .look{margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+  .look h2{font-size:17px}.look p{margin-top:8px;font-size:17px;line-height:1.75}.look small{display:block;margin-top:6px;font-size:14px;color:var(--sub)}
   /* 문장 */
-  input[type=search]{width:100%;border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:9px 18px;margin-top:14px;font-size:16px;-webkit-appearance:none}
-  input::placeholder{color:var(--muted)}
-  .group{margin:24px 0 0;display:flex;align-items:center;gap:10px}
-  .hint{font-size:14px;line-height:1.6;margin-top:8px;color:var(--muted)}
-  .q{display:block;width:100%;text-align:left;cursor:pointer;padding:14px 16px}
-  .q:hover{background:#fff5f8}
-  .q span{display:block;font:700 22px/1.45 var(--hand)}
-  .q small{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:6px}
-  /* 책 한 권 */
-  .dnum{font:400 40px/1.2 var(--round);color:var(--pink)}
-  .line{display:flex;align-items:flex-start;gap:12px}
-  .line p{font:700 21px/1.45 var(--hand)}
-  .label{font:700 19px var(--hand);color:var(--blue);margin:20px 0 0}
-  .manuscript{padding:10px;margin-top:8px}
-  .grid{display:grid;border-top:1.5px solid var(--grid);border-left:1.5px solid var(--grid)}
-  .grid i{aspect-ratio:1;border-right:1.5px solid var(--grid);border-bottom:1.5px solid var(--grid);display:grid;place-items:center;font:400 clamp(15px,4.2vw,24px)/1 var(--hand);font-style:normal;letter-spacing:-.08em;white-space:nowrap;overflow:hidden}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  input[type=search]{width:100%;margin-top:22px;padding:11px 15px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;font-size:16px;-webkit-appearance:none}
+  input::placeholder{color:var(--sub)}
+  .sec{margin-top:32px}
+  .sec>h2{font-size:17px}
+  .hint{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+  .q{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;cursor:pointer}
+  .q b{display:block;font-weight:600;font-size:18px;line-height:1.7}
+  .q small{display:block;font-size:14px;line-height:1.6;color:var(--sub);margin-top:6px}
+  .q:hover b{color:var(--navy)}
   /* 독후감 목록 */
-  .list a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
-  .list a:hover b{color:var(--blue)}
-  .list b{display:block;font:400 22px/1.3 var(--round)}
-  .list small{display:block;color:var(--muted);font-size:13px}
-  .list p{font:400 19px/1.4 var(--hand);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .has{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .empty{font:400 20px/1.5 var(--hand);text-align:center;padding:40px 0}
-  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;visibility:hidden;z-index:9;white-space:nowrap}
+  .rv{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+  .rv .cover{flex:0 0 84px;height:112px;padding:10px;font-size:13px;border-radius:10px}
+  .rv h2{font-size:18px}.rv p{color:var(--sub);font-size:14px}
+  .rv p+p{color:var(--ink);font-size:16px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* 책 한 권 */
+  .back{display:inline-block;margin-top:14px;padding:8px 0;color:var(--navy);font-weight:600;font-size:15px}
+  .bk{display:flex;gap:18px;align-items:flex-end;margin-top:8px}
+  .bk .cover{flex:0 0 116px;height:156px;padding:12px;font-size:15px}
+  .bk h1{font-size:25px;line-height:1.35}.bk p{color:var(--sub)}
+  .memo{margin-top:20px;font-size:17px;line-height:1.75}
+  .part{margin-top:22px}
+  .part h3{font-size:16px;color:var(--navy)}
+  .part p{font-size:18px;line-height:1.95;margin-top:12px}
+  .empty{margin-top:32px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:12px;font-size:15px;visibility:hidden;z-index:9;white-space:nowrap}
   #toast.on{visibility:visible}
-  @media (max-width:600px){body{padding:16px 8px 32px}.page{margin-right:42px;padding:8px}.inner{padding:8px 12px 16px}.tabs button{width:48px;height:46px;font-size:12px;padding-left:6px}.tabs button.on{width:52px}
-      .head h1{font-size:30px}.dnum{font-size:32px}nav.top button{padding:9px 10px;font-size:13px}.manuscript{padding:6px}}
 </style>
 </head>
 <body>
-<div class="book">
-  <div class="tabs" id="tabs" role="group" aria-label="책 바로 가기"></div>
-  <div class="page"><div class="inner">
-    <nav class="top" id="nav" aria-label="메뉴"></nav>
-    <main id="main"></main>
-    <footer>효주의 독서 노트</footer>
-  </div></div>
-</div>
+<header><div class="wrap"><a class="name" href="#library">효주의 독서 노트</a><nav id="nav" aria-label="메뉴"></nav></div></header>
+<main class="wrap" id="main"></main>
 <div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const VIEWS=[['shelf','책'],['quotes','문장'],['reviews','독후감']];
-const small=matchMedia('(max-width:600px)');
-let D,view='shelf',book=null,word='';
+const VIEWS=[['library','서재'],['quotes','문장'],['reviews','독후감']];
+// 서재 줄마다 표지색과 점 색
+const TONES=[['#eaf3ee','#4b8f5c'],['#fbf7ea','#cdb254'],['#eaf1f9','#4a7db3'],['#fbeef0','#c9778a'],['#f1eef9','#8574b8']];
+let D,view='library',book=null,word='';
 const bk=id=>D.books.find(b=>b.id===id)||{title:'',author:''};
-const color=id=>`var(--c${Math.max(0,D.books.findIndex(b=>b.id===id))%8})`;
+const shelves=()=>[...new Set(D.books.map(b=>b.shelf||'그 밖의 책'))];
+const tone=b=>TONES[Math.max(0,shelves().indexOf(b.shelf||'그 밖의 책'))%TONES.length];
+const cover=b=>`<div class="cover" style="--bg:${tone(b)[0]}" aria-hidden="true">${esc(b.title)}</div>`;
+const by=(b,x)=>[b.author,x].filter(Boolean).map(esc).join(', ');
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 const quote=(q,src=true)=>{const s=[src?q.source:'',q.note,q.added].filter(Boolean).map(esc).join('<br>');
-  return `<button class="card q" data-copy="${esc(q.text)}"><span>${esc(q.text)}</span>${s?`<small>${s}</small>`:''}</button>`};
-// 원고지: 문단마다 새 줄에서 한 칸 들여 써요
-function paper(paras){
-  const n=small.matches?12:15; let c=[];
-  paras.forEach(p=>{c.push('');for(const x of p){const first=c.length%n===0;if(first&&x===' ')continue;if(first&&/[,.!?…]/.test(x))c[c.length-1]+=x;else c.push(x)}while(c.length%n)c.push('')});
-  return `<div class="card manuscript"><div class="sr">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="grid" aria-hidden="true" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${c.map(x=>`<i>${esc(x)}</i>`).join('')}</div></div>`;
-}
-function shelfView(){
+  return `<button class="q" data-copy="${esc(q.text)}"><b>${esc(q.text)}</b>${s?`<small>${s}</small>`:''}</button>`};
+function libraryView(){
   const l=D.looking_for;
-  return `<div class="head"><div><h1>읽은 책</h1><p>책 ${D.books.length}권, 문장 ${D.quotes.length}개, 독후감 ${D.reviews.length}편</p></div></div>
-  <div class="list">${D.books.map(b=>{
-    const q=D.quotes.filter(x=>x.book===b.id).length,r=D.reviews.filter(x=>x.book===b.id).length,line=b.said||b.note;
-    return `<a class="card" style="background:linear-gradient(90deg,${color(b.id)} 12px,#fff 12px);padding-left:26px" href="#book/${esc(b.id)}"><div><b>${esc(b.title)}</b><small>${esc([b.author,b.added].filter(Boolean).join(', '))}</small>${line?`<p>${esc(line)}</p>`:''}${q||r?`<div class="has">${r?'<span class="pill p-pink">독후감</span>':''}${q?`<span class="pill p-blue">문장 ${q}</span>`:''}</div>`:''}</div></a>`}).join('')}</div>
-  ${l?`<div class="card goal"><div><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><small>${esc(l.about)}</small></div></div>`:''}`;
+  return shelves().map(s=>{const bs=D.books.filter(b=>(b.shelf||'그 밖의 책')===s);
+    return `<section class="shelf" style="--dot:${tone(bs[0])[1]}"><h2><i></i>${esc(s)} <span>${bs.length}권</span></h2><div class="row">${bs.map(b=>{
+      const q=D.quotes.filter(x=>x.book===b.id).length,r=D.reviews.some(x=>x.book===b.id);
+      const has=[r?'독후감':'',q?`문장 ${q}개`:''].filter(Boolean).join(', ');
+      return `<a href="#book/${esc(b.id)}" aria-label="${esc(b.title)}, ${esc(b.author)}">${cover(b)}<p>${esc(b.author)}</p>${has?`<p>${has}</p>`:''}</a>`}).join('')}</div></section>`}).join('')+
+  (l?`<section class="look"><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><small>${esc(l.about)}</small></section>`:'');
 }
 function quoteList(){
   const m=D.quotes.filter(q=>!word||norm(q.text+q.source+q.note).includes(norm(word)));
-  return [['found','p-pink','작품과 명언에서',''],['written','p-blue','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.']].map(([k,p,t,n])=>{
-    const x=m.filter(q=>q.kind===k);return x.length?`<div class="group"><h2 class="pill ${p}">${t}</h2></div>${n?`<p class="hint">${n}</p>`:''}${x.map(q=>quote(q)).join('')}`:''}).join('')||'<p class="empty">찾는 문장이 없어요. 다른 단어로 검색해 보세요.</p>';
+  return [['found','작품과 명언에서',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.']].map(([k,t,n])=>{
+    const x=m.filter(q=>q.kind===k);return x.length?`<section class="sec"><h2>${t}</h2>${n?`<p class="hint">${n}</p>`:''}${x.map(q=>quote(q)).join('')}</section>`:''}).join('')||'<p class="empty">찾는 문장이 없어요. 다른 단어로 검색해 보세요.</p>';
 }
-function quotesView(){
-  return `<div class="head"><div><h1>좋았던 문장</h1><p>문장을 누르면 복사돼요</p></div></div>
-  <input type="search" id="search" placeholder="문장, 출처 검색" aria-label="문장 검색" value="${esc(word)}"><div id="ql">${quoteList()}</div>`;
-}
-function reviewsView(){
-  return `<div class="head"><h1>독후감</h1></div><div class="list">${D.reviews.map(r=>`<a class="card" style="background:linear-gradient(90deg,${color(r.book)} 12px,#fff 12px);padding-left:26px" href="#book/${esc(r.book)}"><div><b>${esc(bk(r.book).title)}</b><small>${esc([bk(r.book).author,r.added].filter(Boolean).join(', '))}</small><p>${esc(r.parts[0].text[0])}</p></div></a>`).join('')}</div>`;
-}
+const quotesView=()=>`<input type="search" id="search" placeholder="문장, 출처 검색" aria-label="문장 검색" value="${esc(word)}"><p class="hint" style="margin-top:10px">문장을 누르면 복사돼요.</p><div id="ql">${quoteList()}</div>`;
+const reviewsView=()=>D.reviews.map(r=>{const b=bk(r.book);return `<a class="rv" href="#book/${esc(r.book)}">${cover(b)}<div><h2>${esc(b.title)}</h2><p>${by(b,r.added)}</p><p>${esc(r.parts[0].text[0])}</p></div></a>`}).join('');
 function bookView(){
   const b=bk(book),qs=D.quotes.filter(q=>q.book===book),rs=D.reviews.filter(r=>r.book===book);
-  return `<div class="head"><div><h1 class="dnum" style="color:var(--pink)">${esc(b.title)}</h1><p>${esc([b.author,b.added].filter(Boolean).join(', '))}</p></div></div>
-  ${b.note?`<div class="card line"><span class="pill p-yellow">기록</span><p>${esc(b.note)}</p></div>`:''}
-  ${b.said?`<div class="card line"><span class="pill p-pink">한마디</span><p>${esc(b.said)}</p></div>`:''}
-  ${qs.length?`<div class="group"><h2 class="pill p-blue">문장</h2></div>${qs.map(q=>quote(q,false)).join('')}`:''}
-  ${rs.length?`<div class="group"><h2 class="pill p-pink">독후감</h2></div>${rs.map(r=>`${r.note?`<p class="hint">${esc(r.note)}</p>`:''}${r.parts.map(p=>(p.label?`<h3 class="label">${esc(p.label)}</h3>`:'')+paper(p.text)).join('')}`).join('')}`:''}
-  ${qs.length||rs.length?'':'<p class="empty">문장이나 독후감을 더하면 여기에 쌓여요.</p>'}`;
+  return `<a class="back" href="#library">서재로 돌아가기</a><div class="bk">${cover(b)}<div><h1>${esc(b.title)}</h1><p>${by(b,b.added)}</p></div></div>
+  ${b.said?`<p class="memo">“${esc(b.said)}”</p>`:''}${b.note?`<p class="memo">${esc(b.note)}</p>`:''}
+  ${rs.length?`<section class="sec"><h2>독후감</h2>${rs.map(r=>`${r.note?`<p class="hint">${esc(r.note)}</p>`:''}${r.parts.map(p=>`<div class="part">${p.label?`<h3>${esc(p.label)}</h3>`:''}${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')}`).join('')}</section>`:''}
+  ${qs.length?`<section class="sec"><h2>문장</h2>${qs.map(q=>quote(q,false)).join('')}</section>`:''}
+  ${qs.length||rs.length?'':'<p class="empty hint">문장이나 독후감을 더하면 여기에 쌓여요.</p>'}`;
 }
 function render(){
-  $('nav').innerHTML=VIEWS.map(([v,l])=>`<button class="${!book&&view===v?'on':''}" ${!book&&view===v?'aria-current="page"':''} data-go="${v}">${l}</button>`).join('');
-  $('tabs').innerHTML=D.books.slice(-12).map(b=>`<button class="${book===b.id?'on':''}" style="background:${color(b.id)}" data-go="book/${esc(b.id)}" aria-label="${esc(b.title)}">${esc(b.tab||b.title.slice(0,2))}</button>`).join('');
-  $('main').innerHTML=book?bookView():view==='quotes'?quotesView():view==='reviews'?reviewsView():shelfView();
+  $('nav').innerHTML=VIEWS.map(([v,l])=>`<a href="#${v}" ${!book&&view===v?'aria-current="page"':''}>${l}</a>`).join('');
+  $('main').innerHTML=book?bookView():view==='quotes'?quotesView():view==='reviews'?reviewsView():libraryView();
 }
 function fromHash(){
   const h=decodeURIComponent(location.hash.slice(1));
   book=D.books.some(b=>'book/'+b.id===h)?h.slice(5):null;
-  if(!book)view=VIEWS.some(v=>v[0]===h)?h:'shelf';
+  if(!book)view=VIEWS.some(v=>v[0]===h)?h:'library';
   render();scrollTo(0,0);
 }
 let timer;
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),1600)}
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]'),c=e.target.closest('[data-copy]');
-  if(g)location.hash=g.dataset.go;
-  else if(c)(navigator.clipboard?navigator.clipboard.writeText(c.dataset.copy):Promise.reject()).then(()=>toast('문장을 복사했어요'),()=>toast('복사가 안 돼요. 길게 눌러 복사하세요'));
-});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');
+  if(c)(navigator.clipboard?navigator.clipboard.writeText(c.dataset.copy):Promise.reject()).then(()=>toast('문장을 복사했어요'),()=>toast('복사가 안 돼요. 길게 눌러 복사하세요'))});
 document.addEventListener('input',e=>{if(e.target.id==='search'){word=e.target.value;$('ql').innerHTML=quoteList()}});
-small.addEventListener('change',()=>D&&render());
 addEventListener('hashchange',fromHash);
 fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;fromHash()})
-.catch(()=>{$('main').innerHTML='<p class="empty">노트를 불러오지 못했어요.<br>인터넷 연결을 확인하고 새로고침해 주세요.</p>'});
+.catch(()=>{$('main').innerHTML='<p class="empty">노트를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'});
 </script>
 </body>
 </html>
