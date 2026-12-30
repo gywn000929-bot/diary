@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>효주의 독서 노트</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<meta name="apple-mobile-web-app-title" content="독서 노트">
+<meta name="theme-color" content="#cfeafb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2f2d3a; --sky:#cfeafb; --mint:#d7f0d2; --pink:#d93f5c; --blue:#2577b5;
+    --yellow:#ffd84d; --paper:#fffefb; --grid:#8fd0e6; --muted:#5f5c6c;
+    --c0:#dcebfa; --c1:#ffdbe6; --c2:#fff1b3; --c3:#dff2cf; --c4:#e3dcf7; --c5:#ffe2c2; --c6:#cdeeee; --c7:#ffd6cc;
+    --sans:"Noto Sans KR",system-ui,sans-serif; --hand:"Gaegu","Noto Sans KR",sans-serif; --round:"Jua","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{color-scheme:light;-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+    background:radial-gradient(circle,#fff 3px,transparent 3.5px) 0 0/90px 90px, linear-gradient(180deg,var(--sky),#e6f6fb 55%,var(--mint));
+    display:flex;justify-content:center;padding:28px 12px 40px}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  p{margin:0}
+  .book{position:relative;width:min(760px,100%)}
+  .page{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:14px;min-height:900px;margin-right:52px;position:relative;z-index:2}
+  .inner{border:2px dashed #b9dcef;border-radius:20px;padding:10px 22px 22px;min-height:868px;display:flex;flex-direction:column}
+  nav.top{display:flex;gap:4px;flex-wrap:wrap}
+  nav.top button{border:0;background:none;font:500 14px var(--sans);color:var(--muted);padding:9px 13px;border-radius:999px;cursor:pointer}
+  nav.top button.on{background:var(--ink);color:#fff}
+  .tabs{position:absolute;right:0;top:36px;display:flex;flex-direction:column;gap:8px;z-index:1}
+  .tabs button{width:62px;height:54px;border:2.5px solid var(--ink);border-left:0;border-radius:0 14px 14px 0;font:700 14px var(--sans);cursor:pointer;padding:0 2px 0 8px}
+  .tabs button.on{background:#fff!important;color:var(--blue);width:70px}
+  footer{margin-top:auto;padding-top:28px;text-align:center;font:400 16px var(--round);color:var(--blue)}
+  h1,h2{font-family:var(--round);font-weight:400;margin:0}
+  .mascot{width:92px;height:auto;flex:none}
+  .card{border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;background:#fff;margin-top:14px}
+  .pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font:700 13px/1.6 var(--sans);color:#fff;white-space:nowrap;flex:none}
+  .p-pink{background:var(--pink)} .p-blue{background:var(--blue)} .p-yellow{background:var(--yellow);color:var(--ink)}
+  .head{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+  .head h1{font-size:38px;line-height:1.2;color:var(--blue)}
+  .head p{color:var(--muted);font-size:14px;margin-top:4px}
+  /* 책장 */
+  .shelfbox{border:2.5px solid var(--blue);border-radius:16px;margin-top:14px;background:#f3faff;overflow:hidden}
+  .shelf{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:24px 14px 0;border-bottom:10px solid #9fcbe8}
+  .spine{flex:0 0 auto;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;
+    border:2.5px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;padding:14px 0;cursor:pointer}
+  .spine b{font:400 19px/1 var(--round)} .spine small{font:500 12px/1 var(--sans)}
+  .spine:hover{filter:brightness(1.04)}
+  .goal{background:#fff8d6;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .goal h2{font:700 19px var(--hand);color:var(--blue)}
+  .goal p{margin-top:4px;font:400 20px/1.45 var(--hand)}
+  .goal small{display:block;margin-top:4px;font-size:13px}
+  /* 문장 */
+  input[type=search]{width:100%;border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:9px 18px;margin-top:14px;font-size:16px;-webkit-appearance:none}
+  input::placeholder{color:var(--muted)}
+  .group{margin:24px 0 0;display:flex;align-items:center;gap:10px}
+  .hint{font-size:14px;line-height:1.6;margin-top:8px;color:var(--muted)}
+  .q{display:block;width:100%;text-align:left;cursor:pointer;padding:14px 16px}
+  .q:hover{background:#fff5f8}
+  .q span{display:block;font:700 22px/1.45 var(--hand)}
+  .q small{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:6px}
+  /* 책 한 권 */
+  .dnum{font:400 40px/1.2 var(--round);color:var(--pink)}
+  .line{display:flex;align-items:flex-start;gap:12px}
+  .line p{font:700 21px/1.45 var(--hand)}
+  .label{font:700 19px var(--hand);color:var(--blue);margin:20px 0 0}
+  .manuscript{padding:10px;margin-top:8px}
+  .grid{display:grid;border-top:1.5px solid var(--grid);border-left:1.5px solid var(--grid)}
+  .grid i{aspect-ratio:1;border-right:1.5px solid var(--grid);border-bottom:1.5px solid var(--grid);display:grid;place-items:center;font:400 clamp(15px,4.2vw,24px)/1 var(--hand);font-style:normal;letter-spacing:-.08em;white-space:nowrap;overflow:hidden}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* 독후감 목록 */
+  .list a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+  .list a:hover{background:#fff5f8}
+  .list b{display:block;font:400 22px/1.3 var(--round)}
+  .list small{display:block;color:var(--muted);font-size:13px}
+  .list p{font:400 19px/1.4 var(--hand);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .chip{flex:none;width:30px;height:62px;border:2.5px solid var(--ink);border-radius:6px 6px 2px 2px}
+  .empty{font:400 20px/1.5 var(--hand);text-align:center;padding:40px 0}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;visibility:hidden;z-index:9;white-space:nowrap}
+  #toast.on{visibility:visible}
+  @media (max-width:600px){body{padding:16px 8px 32px}.page{margin-right:42px;padding:8px}.inner{padding:8px 12px 16px}.tabs button{width:48px;height:46px;font-size:12px;padding-left:6px}.tabs button.on{width:52px}
+    .mascot{width:64px}.head h1{font-size:30px}.dnum{font-size:32px}nav.top button{padding:9px 10px;font-size:13px}.manuscript{padding:6px}.shelf{padding:20px 10px 0}}
+</style>
+</head>
+<body>
+<div class="book">
+  <div class="tabs" id="tabs" role="group" aria-label="책 바로 가기"></div>
+  <div class="page"><div class="inner">
+    <nav class="top" id="nav" aria-label="메뉴"></nav>
+    <main id="main"></main>
+    <footer>효주의 독서 노트</footer>
+  </div></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const MASCOT = (c='#fff')=>`<svg class="mascot" viewBox="0 0 120 96" aria-hidden="true"><path d="M28 78c-14 0-22-9-21-20 1-10 9-17 19-16 2-15 15-26 31-25 13 1 23 9 27 21 3-1 6-2 9-1 12 1 20 11 19 22-1 11-10 19-22 19z" fill="${c}" stroke="#2f2d3a" stroke-width="4" stroke-linejoin="round"/><circle cx="48" cy="52" r="4.5" fill="#2f2d3a"/><circle cx="74" cy="52" r="4.5" fill="#2f2d3a"/><ellipse cx="38" cy="62" rx="7" ry="4.5" fill="#ffb3c4"/><ellipse cx="84" cy="62" rx="7" ry="4.5" fill="#ffb3c4"/><path d="M56 60q5 6 10 0" fill="none" stroke="#2f2d3a" stroke-width="3.5" stroke-linecap="round"/><path d="M98 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd84d" stroke="#2f2d3a" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const VIEWS=[['shelf','책장'],['quotes','문장'],['reviews','독후감']];
+const small=matchMedia('(max-width:600px)');
+let D,view='shelf',book=null,word='';
+const bk=id=>D.books.find(b=>b.id===id)||{title:'',author:''};
+const color=id=>`var(--c${Math.max(0,D.books.findIndex(b=>b.id===id))%8})`;
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+const quote=(q,src=true)=>{const s=[src?q.source:'',q.note,q.added].filter(Boolean).map(esc).join('<br>');
+  return `<button class="card q" data-copy="${esc(q.text)}"><span>${esc(q.text)}</span>${s?`<small>${s}</small>`:''}</button>`};
+// 원고지: 문단마다 새 줄에서 한 칸 들여 써요
+function paper(paras){
+  const n=small.matches?12:15; let c=[];
+  paras.forEach(p=>{c.push('');for(const x of p){const first=c.length%n===0;if(first&&x===' ')continue;if(first&&/[,.!?…]/.test(x))c[c.length-1]+=x;else c.push(x)}while(c.length%n)c.push('')});
+  return `<div class="card manuscript"><div class="sr">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="grid" aria-hidden="true" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${c.map(x=>`<i>${esc(x)}</i>`).join('')}</div></div>`;
+}
+function shelfView(){
+  const l=D.looking_for;
+  return `<div class="head"><div><h1>책장</h1><p>책 ${D.books.length}권, 문장 ${D.quotes.length}개, 독후감 ${D.reviews.length}편</p></div>${MASCOT('#e9f4ff')}</div>
+  <div class="shelfbox"><div class="shelf">${D.books.map((b,i)=>`<button class="spine" data-go="book/${esc(b.id)}" style="height:${Math.max(200,Math.min(400,b.title.length*19+b.author.length*12+64))}px;width:${44+(i*7)%13}px;background:${color(b.id)}"><b>${esc(b.title)}</b><small>${esc(b.author)}</small></button>`).join('')}</div></div>
+  <p class="hint">책을 누르면 그 책의 기록이 펼쳐져요.</p>
+  ${l?`<div class="card goal"><div><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><small>${esc(l.about)}</small></div></div>`:''}`;
+}
+function quoteList(){
+  const m=D.quotes.filter(q=>!word||norm(q.text+q.source+q.note).includes(norm(word)));
+  return [['found','p-pink','작품과 명언에서',''],['written','p-blue','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.']].map(([k,p,t,n])=>{
+    const x=m.filter(q=>q.kind===k);return x.length?`<div class="group"><h2 class="pill ${p}">${t}</h2></div>${n?`<p class="hint">${n}</p>`:''}${x.map(q=>quote(q)).join('')}`:''}).join('')||'<p class="empty">찾는 문장이 없어요. 다른 단어로 검색해 보세요.</p>';
+}
+function quotesView(){
+  return `<div class="head"><div><h1>좋았던 문장</h1><p>문장을 누르면 복사돼요</p></div>${MASCOT('#fff0f4')}</div>
+  <input type="search" id="search" placeholder="문장, 출처 검색" aria-label="문장 검색" value="${esc(word)}"><div id="ql">${quoteList()}</div>`;
+}
+function reviewsView(){
+  return `<div class="head"><h1>독후감</h1>${MASCOT()}</div><div class="list">${D.reviews.map(r=>`<a class="card" href="#book/${esc(r.book)}"><span class="chip" style="background:${color(r.book)}"></span><div><b>${esc(bk(r.book).title)}</b><small>${esc([bk(r.book).author,r.added].filter(Boolean).join(', '))}</small><p>${esc(r.parts[0].text[0])}</p></div></a>`).join('')}</div>`;
+}
+function bookView(){
+  const b=bk(book),qs=D.quotes.filter(q=>q.book===book),rs=D.reviews.filter(r=>r.book===book);
+  return `<div class="head"><div><h1 class="dnum" style="color:var(--pink)">${esc(b.title)}</h1><p>${esc([b.author,b.added].filter(Boolean).join(', '))}</p></div>${MASCOT(color(book))}</div>
+  ${b.note?`<div class="card line"><span class="pill p-yellow">기록</span><p>${esc(b.note)}</p></div>`:''}
+  ${b.said?`<div class="card line"><span class="pill p-pink">한마디</span><p>${esc(b.said)}</p></div>`:''}
+  ${qs.length?`<div class="group"><h2 class="pill p-blue">문장</h2></div>${qs.map(q=>quote(q,false)).join('')}`:''}
+  ${rs.length?`<div class="group"><h2 class="pill p-pink">독후감</h2></div>${rs.map(r=>`${r.note?`<p class="hint">${esc(r.note)}</p>`:''}${r.parts.map(p=>(p.label?`<h3 class="label">${esc(p.label)}</h3>`:'')+paper(p.text)).join('')}`).join('')}`:''}
+  ${qs.length||rs.length?'':'<p class="empty">문장이나 독후감을 더하면 여기에 쌓여요.</p>'}`;
+}
+function render(){
+  $('nav').innerHTML=VIEWS.map(([v,l])=>`<button class="${!book&&view===v?'on':''}" ${!book&&view===v?'aria-current="page"':''} data-go="${v}">${l}</button>`).join('');
+  $('tabs').innerHTML=D.books.slice(-12).map(b=>`<button class="${book===b.id?'on':''}" style="background:${color(b.id)}" data-go="book/${esc(b.id)}" aria-label="${esc(b.title)}">${esc(b.tab||b.title.slice(0,2))}</button>`).join('');
+  $('main').innerHTML=book?bookView():view==='quotes'?quotesView():view==='reviews'?reviewsView():shelfView();
+}
+function fromHash(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  book=D.books.some(b=>'book/'+b.id===h)?h.slice(5):null;
+  if(!book)view=VIEWS.some(v=>v[0]===h)?h:'shelf';
+  render();scrollTo(0,0);
+}
+let timer;
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),1600)}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'),c=e.target.closest('[data-copy]');
+  if(g)location.hash=g.dataset.go;
+  else if(c)(navigator.clipboard?navigator.clipboard.writeText(c.dataset.copy):Promise.reject()).then(()=>toast('문장을 복사했어요'),()=>toast('복사가 안 돼요. 길게 눌러 복사하세요'));
+});
+document.addEventListener('input',e=>{if(e.target.id==='search'){word=e.target.value;$('ql').innerHTML=quoteList()}});
+small.addEventListener('change',()=>D&&render());
+addEventListener('hashchange',fromHash);
+fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;fromHash()})
+.catch(()=>{$('main').innerHTML='<p class="empty">노트를 불러오지 못했어요.<br>인터넷 연결을 확인하고 새로고침해 주세요.</p>'});
+</script>
+</body>
+</html>
