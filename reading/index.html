@@ -34,7 +34,9 @@
   .row{display:flex;gap:14px;overflow-x:auto;margin:14px -20px 0;padding:3px 20px 6px;scroll-snap-type:x proximity;scroll-padding:20px}
   .row a{flex:0 0 152px;scroll-snap-align:start}
   .cover{display:flex;align-items:flex-end;height:204px;padding:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;font-size:18px;font-weight:700;line-height:1.35}
+  .art{align-items:flex-start;background-size:cover;background-position:center;border:0;overflow:hidden}
   .row a:hover .cover{border-color:var(--navy)}
+  .row a:hover .art{box-shadow:0 0 0 2.5px var(--navy)}
   .row p{font-size:15px;color:var(--sub);margin-top:9px;line-height:1.45}
   .row p+p{font-size:14px;margin-top:2px}
   .look{margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
@@ -82,7 +84,7 @@ let D,view='library',book=null,word='';
 const bk=id=>D.books.find(b=>b.id===id)||{title:'',author:''};
 const shelves=()=>[...new Set(D.books.map(b=>b.shelf||'그 밖의 책'))];
 const tone=b=>TONES[Math.max(0,shelves().indexOf(b.shelf||'그 밖의 책'))%TONES.length];
-const cover=b=>`<div class="cover" style="--bg:${tone(b)[0]}" aria-hidden="true">${esc(b.title)}</div>`;
+const cover=b=>b.cover?`<div class="cover art" style="background-image:url('${esc(b.cover)}');color:${esc(b.ink||'#fff')}" aria-hidden="true"><span>${esc(b.title)}</span></div>`:`<div class="cover" style="--bg:${tone(b)[0]}" aria-hidden="true"><span>${esc(b.title)}</span></div>`;
 const by=(b,x)=>[b.author,x].filter(Boolean).map(esc).join(', ');
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 const quote=(q,src=true)=>{const s=[src?q.source:'',q.note,q.added].filter(Boolean).map(esc).join('<br>');
