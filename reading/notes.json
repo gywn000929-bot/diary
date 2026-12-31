@@ -13,6 +13,7 @@
       "said": "마음보다 인간실격이 조금 더 와닿긴 했는데",
       "shelf": "일본 문학",
       "cover": "covers/no-longer-human.svg",
+      "tone": "#5d6675",
       "ink": "#ffffff"
     },
     {
@@ -23,6 +24,7 @@
       "said": "마음이 너무 좋아서 읽기 아쉬운 마음 알아!?",
       "shelf": "일본 문학",
       "cover": "covers/kokoro.svg",
+      "tone": "#21463f",
       "ink": "#ffffff"
     },
     {
@@ -33,6 +35,7 @@
       "said": "",
       "shelf": "러시아 문학",
       "cover": "covers/ivan-ilyich.svg",
+      "tone": "#6d1f2b",
       "ink": "#ffffff"
     },
     {
@@ -43,6 +46,7 @@
       "said": "",
       "shelf": "러시아 문학",
       "cover": "covers/white-nights.svg",
+      "tone": "#b9c8ea",
       "ink": "#2c2e55"
     },
     {
@@ -53,6 +57,7 @@
       "said": "",
       "shelf": "유럽·미국 문학",
       "cover": "covers/notebook.svg",
+      "tone": "#e7e3d8",
       "ink": "#22262b"
     },
     {
@@ -63,6 +68,7 @@
       "said": "",
       "shelf": "유럽·미국 문학",
       "cover": "covers/housemaid.svg",
+      "tone": "#16263f",
       "ink": "#ffffff"
     },
     {
@@ -73,6 +79,7 @@
       "said": "하녀를 챙기는 모습과 다정함이",
       "shelf": "러시아 문학",
       "cover": "covers/three-sisters.svg",
+      "tone": "#c9d8d3",
       "ink": "#26332e",
       "added": "2026-12"
     },
@@ -84,6 +91,7 @@
       "said": "",
       "shelf": "유럽·미국 문학",
       "cover": "covers/metamorphosis.svg",
+      "tone": "#4a5a4e",
       "ink": "#ffffff",
       "added": "2026-12"
     },
@@ -96,6 +104,7 @@
       "said": "",
       "shelf": "유럽·미국 문학",
       "cover": "covers/odyssey.svg",
+      "tone": "#f0c98b",
       "ink": "#3a1c22",
       "added": "2026-12"
     }
