@@ -24,6 +24,7 @@
   h1,h2,h3,p{margin:0}
   h2{font-size:18px;line-height:1.4}
   :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+  [hidden]{display:none!important}
   main:focus,#lines:focus{outline:0}
   .wrap{max-width:920px;margin:0 auto;padding-left:18px;padding-right:18px}
   .meta{font-size:14px;color:var(--gray)}
@@ -32,11 +33,7 @@
   header{position:sticky;top:0;z-index:2;background:var(--ground)}
   header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:12px;padding-top:8px;padding-bottom:8px}
   .name{display:flex;align-items:center;min-height:44px;font-size:18px;font-weight:700}
-  nav{display:flex;gap:2px;margin-right:-6px}
-  nav a{display:flex;align-items:center;min-height:44px}
-  nav a span{padding:5px 13px;border-radius:99px;font-size:15px;font-weight:700}
-  nav a:hover span{background:var(--well)}
-  nav a[aria-current] span{background:var(--rose);color:var(--ground)}
+  header .go{white-space:nowrap}
   .page{padding-top:12px;padding-bottom:72px}
   .panel{background:var(--well);border-radius:24px;padding:24px 22px}
   .cover{display:block;container-type:inline-size;aspect-ratio:300/402;border-radius:12px;background:center/cover;overflow:hidden;font-style:normal}
@@ -46,7 +43,7 @@
   .now{display:grid;grid-template-columns:116px 1fr;gap:20px;align-items:center}
   .now strong{display:block;color:var(--rose);font-size:15px}
   .now h2{font-size:25px;margin-bottom:8px}
-  .books{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 16px;margin:32px 0 40px}
+  .books{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 16px;margin:12px 0 40px}
   .books p{margin-top:8px;font-weight:700;font-size:15px;line-height:1.5}
   .books p+p{margin-top:0;font-weight:400;font-size:14px}
   .books a:hover .cover,.rows a:hover .cover{outline:3px solid var(--rose);outline-offset:2px}
@@ -63,13 +60,14 @@
   .big.long{font-size:20px;min-height:8.4em}
   .whose{display:flex;align-items:center;gap:12px}
   .whose .cover,.rows .cover{flex:none;width:42px;border-radius:6px}
-  .whose .cover span,.rows .cover span,.rv .cover span{display:none}
+  .whose .cover span,.rows .cover span{display:none}
   .whose b,.rows b{display:block;line-height:1.45}
   .rows{margin-top:32px}
   .rows a{display:flex;align-items:center;gap:14px;padding:10px 0}
   .rows .cover{width:48px}
   .find{display:block;margin-bottom:14px}
   input[type=search]{width:100%;height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--well);font-size:16px;-webkit-appearance:none}
+  input::-webkit-search-cancel-button{display:none}
   input::placeholder{color:var(--gray);opacity:1}
   .sec{margin-top:16px}
   .sec>h2,.found>h2{color:var(--rose)}
@@ -83,8 +81,12 @@
   .run .meta{margin:-8px 0 12px}
   #lines{scroll-margin-top:72px}
   .found .run:first-of-type{margin-top:12px}
+  .today{margin-top:16px;padding-bottom:14px}
+  .today .go{margin-top:8px}
+  .all{margin-top:36px}
+  .found{margin-top:16px}
+  .found .rows{margin-top:8px}
   /* 책 한 권 */
-  .back{margin-bottom:4px}
   .book{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;margin-bottom:24px}
   .book h1{font-size:27px;line-height:1.3;letter-spacing:-.02em}
   .memo{margin:0 4px 24px;max-width:34em}
@@ -93,10 +95,6 @@
   .part h3{font-size:15px}
   .part p{font-size:17px;line-height:1.95;margin-top:10px}
   .part+.meta{margin-top:18px}
-  .rv{margin-bottom:16px}
-  .rv h2{display:flex;align-items:center;gap:14px;font-size:21px}
-  .rv h2 .cover{flex:none;width:48px;border-radius:7px}
-  .rv .go{margin:10px 0 -8px}
   .turn{display:flex;justify-content:space-between;gap:16px;margin:28px 4px 0}
   .turn a{font-weight:700;line-height:1.5;padding:6px 0}
   .turn small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
@@ -105,13 +103,13 @@
   .empty{margin:20px 4px 0}
   #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 22px;border-radius:99px;font-size:15px;visibility:hidden;z-index:9;white-space:nowrap}
   #toast.on{visibility:visible}
-  @media(max-width:359px){nav{margin-left:-10px}.book{grid-template-columns:104px 1fr}.now{grid-template-columns:96px 1fr;gap:16px}}
+  @media(max-width:359px){.book{grid-template-columns:104px 1fr}.now{grid-template-columns:96px 1fr;gap:16px}}
   @media(min-width:720px){
     .page{padding-top:24px}
     .panel{padding:36px 40px;border-radius:28px}
     .now{grid-template-columns:170px 1fr;gap:36px}
     .now h2{font-size:34px}
-    .books{grid-template-columns:repeat(4,1fr);gap:32px 24px;margin:40px 0 48px}
+    .books{grid-template-columns:repeat(4,1fr);gap:32px 24px;margin:16px 0 48px}
     .look p{font-size:23px}
     .big{font-size:32px;min-height:5.6em;padding:22px 0 28px}.big.long{font-size:26px;min-height:6.9em}
     .rows div{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
@@ -123,17 +121,15 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="name" href="#library">효주의 독서 노트</a><nav id="nav" aria-label="메뉴"></nav></div></header>
+<header><div class="wrap"><a class="name" href="#">효주의 독서 노트</a><a class="go" id="back" data-back href="#" hidden>책장으로</a></div></header>
 <main id="main" tabindex="-1"></main>
 <div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// 책 한 권의 기록은 #book/<id> 한 곳에 모이고, 세 탭은 모두 그곳으로 이어진다
-const VIEWS=[['library','서재'],['quotes','문장'],['reviews','독후감']];
-const BACK={library:'서재로 돌아가기',quotes:'문장으로 돌아가기',reviews:'독후감으로 돌아가기'};
+// 화면은 둘뿐: 첫 화면과, 한 권의 기록이 모두 모이는 #book/<id>
 const FEW=6; // 골라 둔 문장 중 먼저 보여 주는 개수
-let D,view='library',book=null,word='',from='library';
+let D,book=null,word='';
 const ETC={id:'etc',title:'명언과 대사',author:'책 밖에서 만난 문장',cover:'covers/etc.svg',tone:'#ffffff',ink:'#3a2430'};
 const KINDS=[['found','좋았던 문장',''],['mine','내가 쓴 문장',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.'],['saved','골라 둔 문장','']];
 const NOTE={etc:'찾아 달라고 해서 모아 둔 명언이에요. 뜻을 살려 옮긴 말이라 출간된 번역과 다를 수 있어요.',book:'Claude가 원문을 읽고 골라 옮긴 문장이에요. 갖고 있는 책의 번역과는 표현이 다를 수 있어요.'};
@@ -160,13 +156,28 @@ function runs(list,link){
   }
   return out.map(r=>`<div class="run"><h3>${r.head}</h3><div>${r.qs.map(line).join('')}</div></div>`).join('');
 }
-function libraryView(){
-  const l=D.looking_for,now=D.books.find(b=>b.status==='읽는 중');
-  return `<div class="wrap page">${now?`<a class="panel now" href="#book/${esc(now.id)}">${cover(now)}<div><strong>지금 읽는 책</strong><h2>${esc(now.title)}</h2><p>${esc(now.note||now.author)}</p></div></a>`:''}
-  <div class="books">${inOrder().filter(b=>b!==now).map(b=>`<a href="#book/${esc(b.id)}">${cover(b)}<p>${esc(b.title)}</p><p class="meta">${esc(b.author)}</p></a>`).join('')}</div>
-  ${l?`<section class="panel look"><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><span class="meta">${esc(l.about)}</span></section>`:''}</div>`;
-}
+const reviewOf=id=>D.reviews.find(r=>r.book===id);
 const withQuotes=()=>[...inOrder(),ETC].filter(b=>of(b.id).length);
+// 표지 아래에 그 책 안에 무엇이 있는지 적는다
+const has=id=>[reviewOf(id)&&'독후감',of(id).length&&`문장 ${of(id).length}개`].filter(Boolean).join(', ');
+const card=b=>`<a href="#book/${esc(b.id)}">${cover(b)}<p>${esc(b.title)}</p><p class="meta">${esc(b.author)}</p>${has(b.id)?`<p class="meta">${has(b.id)}</p>`:''}</a>`;
+function homeList(){
+  const l=D.looking_for,now=D.books.find(b=>b.status==='읽는 중');
+  if(word.trim())return found();
+  return `${now?`<a class="panel now" href="#book/${esc(now.id)}">${cover(now)}<div><strong>지금 읽는 책</strong><h2>${esc(now.title)}</h2><p>${esc(now.note||now.author)}</p></div></a>`:''}
+  <section class="panel today" id="pick">${pickView()}</section>
+  <h2 class="all">책장</h2>
+  <div class="books">${[...inOrder().filter(b=>b!==now),...(of('etc').length?[ETC]:[])].map(card).join('')}</div>
+  ${l?`<section class="panel look"><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><span class="meta">${esc(l.about)}</span></section>`:''}`;
+}
+// 책 제목, 저자, 독후감, 문장을 한 번에 찾는다
+function found(){
+  const hit=(...x)=>norm(x.flat().filter(Boolean).join(' ')).includes(norm(word));
+  const bs=inOrder().filter(b=>hit(b.title,b.author,b.note,b.said,D.reviews.filter(r=>r.book===b.id).flatMap(r=>r.parts.flatMap(p=>p.text))));
+  const m=D.quotes.filter(q=>hit(q.text,q.source,q.note));
+  return `<button type="button" class="go" data-clear>검색 지우기</button>${bs.length?`<section class="panel found"><h2>찾은 책 ${bs.length}권</h2><div class="rows">${bs.map(b=>`<a href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b><span class="meta">${esc(has(b.id)||b.author)}</span></span></a>`).join('')}</div></section>`:''}${m.length?`<section class="panel found"><h2>찾은 문장 ${m.length}개</h2>${runs(m,true)}</section>`:''}${bs.length||m.length?'':'<p class="empty">찾는 내용이 없어요. 다른 단어로 검색해 보세요.</p>'}`;
+}
+const homeView=()=>`<div class="wrap page"><label class="find"><input type="search" id="search" placeholder="책, 문장, 독후감 검색" aria-label="책, 문장, 독후감 검색" value="${esc(word)}"></label><div id="list">${homeList()}</div></div>`;
 const from1=q=>q.kind==='mine'||q.kind==='written'?KINDS[rank(q)][1]:inBook(q);
 // 날마다 다섯 문장. 책을 돌아가며 하나씩 고르고, "다른 문장 보기"를 누르면 다음 다섯으로 넘어간다
 let turn=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),nth=0;
@@ -175,19 +186,10 @@ function pickView(){
   const all=five(),q=all[nth],b=bk(q.book||'etc'),w=from1(q);
   return `<div class="pick"><h2>오늘의 문장</h2><div class="dots">${all.map((_,k)=>`<button type="button" data-nth="${k}" aria-pressed="${k===nth}" aria-label="문장 ${k+1}"><span>${k+1}</span></button>`).join('')}</div></div>
   <button type="button" class="big${q.text.length>45?' long':''}" data-copy="${esc(q.text)}">${esc(q.text)}</button>
-  <a class="whose" href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b>${w?`<span class="meta">${esc(w)}</span>`:''}</span></a>`;
+  <a class="whose" href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b>${w?`<span class="meta">${esc(w)}</span>`:''}</span></a>
+  <button type="button" class="go" data-shuffle>다른 문장 보기</button>`;
 }
-function quoteList(){
-  if(word.trim()){const m=D.quotes.filter(q=>norm([q.text,q.source,q.note,q.book?bk(q.book).title:''].join(' ')).includes(norm(word)));
-    return '<button type="button" class="go" data-clear>검색 지우기</button>'+(m.length?`<section class="panel found"><h2>찾은 문장 ${m.length}개</h2>${runs(m,true)}</section>`:'<p class="empty">찾는 문장이 없어요. 다른 단어로 검색해 보세요.</p>')}
-  return `<section class="panel" id="pick">${pickView()}</section><button type="button" class="go" data-shuffle>다른 문장 보기</button>
-  <section class="rows"><h2>책마다 모은 문장</h2><div>${withQuotes().map(b=>`<a href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b><span class="meta">문장 ${of(b.id).length}개</span></span></a>`).join('')}</div></section>`;
-}
-const quotesView=()=>`<div class="wrap page"><label class="find"><input type="search" id="search" placeholder="문장 ${D.quotes.length}개에서 검색" aria-label="문장 검색" value="${esc(word)}"></label><div id="ql">${quoteList()}</div></div>`;
 const part=p=>`<div class="part">${p.label?`<h3>${esc(p.label)}</h3>`:''}${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
-// 목록에서는 첫 글을 통째로 보여 주고, 더 있으면 책 화면으로 잇는다
-const reviewsView=()=>`<div class="wrap page">${D.reviews.map(r=>{const b=bk(r.book),n=r.parts.length-1;
-  return `<article class="panel rv"><h2>${cover(b)}<a href="#book/${esc(r.book)}">${esc(b.title)}</a></h2>${part(r.parts[0])}<a class="go" href="#book/${esc(r.book)}">${n?`이어 쓴 글 ${n}편 더 읽기`:'이 책의 문장 보기'}</a></article>`}).join('')}</div>`;
 const opened=new Set();
 function linesOf(id){
   return KINDS.map(([k,t,n])=>{const x=of(id).filter(q=>q.kind===k);if(!x.length)return '';
@@ -197,8 +199,7 @@ function linesOf(id){
 // 책 한 권의 모든 것: 한 줄 기록, 독후감, 문장
 function bookView(){
   const b=bk(book),n=of(book).length,rs=D.reviews.filter(r=>r.book===book),all=[...inOrder(),ETC],i=all.indexOf(b),p=all[i-1],q=all[i+1];
-  return `<div class="wrap page"><a class="go back" data-back href="#${esc(from)}">${BACK[view]}</a>
-  <div class="book">${cover(b)}<div><h1>${esc(b.title)}</h1><p>${by(b,b.status)}</p>${rs.length&&n?`<button type="button" class="go" data-jump>문장으로 바로 가기</button>`:''}</div></div>
+  return `<div class="wrap page"><div class="book">${cover(b)}<div><h1>${esc(b.title)}</h1><p>${by(b,b.status)}</p>${rs.length&&n?`<button type="button" class="go" data-jump>문장으로 바로 가기</button>`:''}</div></div>
   ${b.said||b.note?`<div class="memo">${b.said?`<p class="said">“${esc(b.said)}”</p>`:''}${b.note?`<p>${esc(b.note)}</p>`:''}</div>`:''}
   ${rs.map(r=>`<section class="panel sec"><h2>독후감</h2>${r.parts.map(part).join('')}${r.note?`<p class="meta">${esc(r.note)}</p>`:''}</section>`).join('')}
   <div id="lines" tabindex="-1">${linesOf(book)}</div>
@@ -206,9 +207,9 @@ function bookView(){
   <div class="turn">${p?`<a href="#book/${esc(p.id)}"><small>이전 책</small>${esc(p.title)}</a>`:''}${q?`<a class="next" href="#book/${esc(q.id)}"><small>다음 책</small>${esc(q.title)}</a>`:''}</div></div>`;
 }
 function render(){
-  $('nav').innerHTML=VIEWS.map(([v,l])=>`<a href="#${v}"${view===v?` aria-current="${book?'true':'page'}"`:''}><span>${l}</span></a>`).join('');
-  $('main').innerHTML=book?bookView():view==='quotes'?quotesView():view==='reviews'?reviewsView():libraryView();
-  document.title=[book?bk(book).title:view==='library'?'':VIEWS.find(v=>v[0]===view)[1],'효주의 독서 노트'].filter(Boolean).join(' | ');
+  $('back').hidden=!book;
+  $('main').innerHTML=book?bookView():homeView();
+  document.title=[book&&bk(book).title,'효주의 독서 노트'].filter(Boolean).join(' | ');
 }
 // 링크로 들어가면 맨 위에서, 뒤로 돌아오면 보던 자리에서 시작한다
 const spot={};let at=null,key='',fresh=false;
@@ -216,13 +217,10 @@ history.scrollRestoration='manual';
 addEventListener('scroll',()=>{if(at!==null&&at===location.hash)spot[key]=scrollY},{passive:true});
 function fromHash(){
   const h=decodeURIComponent(location.hash.slice(1)),first=at===null;
-  // 예전 주소 #quotes/<id>도 같은 책 화면으로 연다
+  // 예전 탭 주소(#library, #quotes, #reviews)는 첫 화면으로, #quotes/<id>는 그 책으로 연다
   const m=h.match(/^(book|quotes)\/(.+)$/);
   book=m&&[...D.books,ETC].some(b=>b.id===m[2])?m[2]:null;
-  if(m&&m[1]==='quotes'){view='quotes';from='quotes'}
-  if(!book){view=VIEWS.some(v=>v[0]===h)?h:'library';from=view}
-  else if(first&&book==='etc'){view=from='quotes'}
-  at=location.hash;key=book?'book/'+book:from;
+  at=location.hash;key=book?'book/'+book:'home';
   const y=fresh?0:spot[key]||0;
   render();scrollTo(0,y);
   if(!first)$('main').focus({preventScroll:true});
@@ -238,14 +236,14 @@ document.addEventListener('click',e=>{
   if(o){const y=scrollY;opened.add(o.dataset.open);$('lines').innerHTML=linesOf(o.dataset.open);scrollTo(0,y);$('lines').focus({preventScroll:true})}
   const d=e.target.closest('[data-nth]');
   if(d){nth=+d.dataset.nth;$('pick').innerHTML=pickView();document.querySelector(`[data-nth="${nth}"]`).focus({preventScroll:true})}
-  if(e.target.closest('[data-shuffle]')){turn++;nth=0;$('pick').innerHTML=pickView()}
-  if(e.target.closest('[data-clear]')){word='';$('search').value='';$('ql').innerHTML=quoteList();$('search').focus()}
+  if(e.target.closest('[data-shuffle]')){turn++;nth=0;$('pick').innerHTML=pickView();document.querySelector('[data-shuffle]').focus({preventScroll:true})}
+  if(e.target.closest('[data-clear]')){word='';$('search').value='';$('list').innerHTML=homeList();$('search').focus()}
   if(!a||!D||a.dataset.back!==undefined||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const h=a.getAttribute('href');
-  if(h.startsWith('#quotes'))word='';
-  if(h===location.hash){e.preventDefault();render();scrollTo(0,0)}else fresh=true;
+  if(h==='#')word='';
+  if(h===(location.hash||'#')){e.preventDefault();render();scrollTo(0,0)}else fresh=true;
 });
-document.addEventListener('input',e=>{if(e.target.id==='search'){word=e.target.value;$('ql').innerHTML=quoteList()}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){word=e.target.value;$('list').innerHTML=homeList()}});
 addEventListener('hashchange',fromHash);
 fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;fromHash()})
 .catch(()=>{$('main').innerHTML='<p class="wrap page">노트를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'});
