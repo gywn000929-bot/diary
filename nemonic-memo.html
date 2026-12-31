@@ -39,15 +39,16 @@ button,input,textarea,select{font:inherit;color:inherit}
 .m-paper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .m-side{padding:36px clamp(16px,4vw,48px) 48px;border-left:1px solid var(--line);grid-column:2;grid-row:1/3}
 .m-stick{position:sticky;top:20px;display:grid;gap:16px;justify-items:center}
-.m-scroll{width:100%;max-height:calc(100vh - 190px);min-height:160px;overflow-y:auto;display:grid;justify-items:center;padding:4px}
+.m-scroll{width:100%;max-height:calc(100vh - 100px);min-height:160px;overflow-y:auto;display:grid;justify-items:center;padding:4px}
 #m-view{width:min(100%,400px);height:max-content;border:1px solid #8b93a8;background:#fff}
 #m-view svg{display:block;width:100%;height:auto}
 .m-hint{margin:0;padding:64px 24px;text-align:center;color:#4a4f5c}
-.m-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.m-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .m-act button,.m-plain{border:1.5px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:700;padding:10px 20px;min-height:48px;cursor:pointer}
-.m-act #m-print-btn{background:var(--navy);color:#fff;padding-inline:36px}
+.m-act #m-png{background:var(--navy);color:#fff;padding-inline:36px}
 .m-act button:disabled{opacity:.45;cursor:default}
-#m-size,#m-msg{margin:0;text-align:center;font-size:15px}#m-size{font-weight:700}#m-msg{min-height:1.5em}
+#m-size{margin:0;text-align:center;font-size:15px;font-weight:700}#m-msg{margin:8px 0 0;font-size:15px;min-height:1.5em}
+#tab-card .form #save{margin-top:12px}#tab-card .form #msg{text-align:left;margin-top:8px}
 .m-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}.m-head h2{margin:0}
 #m-recent{list-style:none;margin:0;padding:0}
 #m-recent li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
@@ -78,7 +79,9 @@ body[data-tab=memo]>#m-print{display:block!important;overflow:hidden;line-height
 <div class="m-form">
 <fieldset><legend>양식</legend><div class="m-seg" id="m-kind"></div></fieldset>
 <div><label for="m-title" id="m-title-l">제목 (선택)</label><input id="m-title" autocomplete="off"></div>
-<div><label for="m-body">내용</label><textarea id="m-body"></textarea></div>
+<div><label for="m-body">내용</label><textarea id="m-body"></textarea>
+<div class="m-act"><button type="button" id="m-png">PNG로 저장</button><button type="button" id="m-print-btn" title="Cmd+Enter">인쇄</button></div>
+<p id="m-msg" role="status"></p></div>
 <div class="m-row">
 <fieldset><legend>글씨 크기</legend><div class="m-seg" id="m-z"></div></fieldset>
 <fieldset><legend>정렬</legend><div class="m-seg" id="m-al"></div></fieldset>
@@ -93,8 +96,6 @@ body[data-tab=memo]>#m-print{display:block!important;overflow:hidden;line-height
 <div class="m-side"><div class="m-stick">
 <div class="m-scroll" id="m-scroll" tabindex="0" role="group" aria-label="출력 미리보기"><div id="m-view"></div></div>
 <p id="m-size"></p>
-<div class="m-act"><button type="button" id="m-print-btn" title="Cmd+Enter">인쇄</button><button type="button" id="m-png">PNG로 저장</button></div>
-<p id="m-msg" role="status"></p>
 </div></div>
 <section class="m-rec" aria-labelledby="m-rh"><div class="m-head"><h2 id="m-rh">최근 메모</h2><button type="button" class="m-plain" id="m-new">새 메모</button></div>
 <ul id="m-recent"></ul></section>
@@ -130,7 +131,9 @@ textarea{height:150px;resize:vertical;line-height:1.6}
 <main>
 <section class="form">
 <h1>책 문장카드</h1>
-<div><label for="q">문장</label><textarea id="q" placeholder="좋았던 문장을 붙여넣어 주세요"></textarea></div>
+<div><label for="q">문장</label><textarea id="q" placeholder="좋았던 문장을 붙여넣어 주세요"></textarea>
+<button class="save" id="save" type="button" hidden>PNG로 저장</button>
+<p id="msg" role="status"></p></div>
 <div class="two"><div><label for="t">책 제목</label><input id="t"></div><div><label for="a">지은이</label><input id="a"></div></div>
 <div class="two"><div><label for="f">글씨체</label><select id="f"><option value="b">고운바탕 (굵게)</option><option value="m">나눔명조 (아주 굵게)</option><option value="s">Noto Sans KR</option><option value="g">개구 손글씨</option></select></div>
 <div><label for="p">용지 모양</label><select id="p"><option value="auto">길게 (문장에 맞춰 자동)</option><option value="1">정사각</option><option value="1.3">80×104</option></select></div></div>
@@ -139,8 +142,6 @@ textarea{height:150px;resize:vertical;line-height:1.6}
 <section class="stage" aria-label="미리보기">
 <div class="paper" id="paper"><img id="big" alt="완성된 카드 미리보기"></div>
 <div class="sw" id="sw"></div>
-<button class="save" id="save" type="button" hidden>PNG로 저장</button>
-<p id="msg" role="status"></p>
 </section>
 </main>
 <section class="all"><h2>길게 뽑는 카드</h2><div class="list" id="long"></div>
