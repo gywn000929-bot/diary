@@ -107,6 +107,18 @@
       "tone": "#f0c98b",
       "ink": "#3a1c22",
       "added": "2026-12"
+    },
+    {
+      "id": "siddhartha",
+      "title": "싯다르타",
+      "author": "헤르만 헤세",
+      "note": "",
+      "said": "마음에 드는 문장이 정말 많았는데",
+      "shelf": "유럽·미국 문학",
+      "cover": "covers/siddhartha.svg",
+      "tone": "#e3a184",
+      "ink": "#3a1c22",
+      "added": "2027-01"
     }
   ],
   "quotes": [
@@ -1594,6 +1606,489 @@
       "text": "마음아, 견뎌라. 너는 이보다 더한 일도 견뎌 냈다.",
       "source": "『오디세이아』, 20권, 오디세우스",
       "book": "odyssey",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그 상처는 헤집으라고 주어진 것이 아니었다. 꽃이 되어 빛나야 하는 것이었다.",
+      "source": "『싯다르타』, 2부, 아들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "누군가를 이토록 사랑한 적이 있었던가. 이토록 눈멀고, 이토록 아프고, 이토록 이룬 것 없이, 그런데도 이토록 행복하게.",
+      "source": "『싯다르타』, 2부, 아들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "이 길은 어리석다. 구불구불 돌아가고, 어쩌면 제자리를 맴도는지도 모른다. 어떻게 가든 좋다. 나는 이 길을 가겠다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "나는 내가 두려웠다. 나에게서 달아나고 있었다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "아이 없이 누리던 행복과 기쁨보다, 사랑이 주는 괴로움과 근심이 그에게는 더 소중했다.",
+      "source": "『싯다르타』, 2부, 아들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "있었던 것도 없고, 있게 될 것도 없다. 모든 것은 그저 있고, 모든 것이 현재다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "모두에게 사랑받고 모두의 기쁨이었지만, 정작 그의 마음에는 기쁨이 없었다.",
+      "source": "『싯다르타』, 1부, 브라만의 아들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그것은 나에게서 달아나는 일이다. 나로 산다는 괴로움에서 잠깐 빠져나오는 일이다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "나는 늘 앎에 목말랐고, 늘 물음으로 가득했다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "이제 너는 스스로 네 길을 고르는구나. 그 길을 끝까지 가기를, 나의 벗이여.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "다른 사람의 삶을 판단하는 것은 제 몫이 아닙니다. 오직 저 하나를 위해 판단하고, 고르고, 거절해야 합니다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "부처는 내게서 벗을 빼앗아 갔다. 그러나 빼앗은 것보다 더 많이 주었다. 싯다르타를, 나 자신을 주었다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "세상에 나 자신만큼 내 생각을 붙든 것은 없었는데, 세상에 나 자신만큼 내가 모르는 것도 없다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "나에게서 배우겠다. 나의 제자가 되어, 싯다르타라는 비밀을 알아 가겠다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "의미는 사물 뒤 어딘가에 있지 않았다. 사물 안에, 모든 것 안에 있었다.",
+      "source": "『싯다르타』, 1부, 깨어남",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "오랫동안 집 없이 떠돌면서도 그것을 느끼지 못했다. 이제야 그는 느꼈다.",
+      "source": "『싯다르타』, 1부, 깨어남",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "세상이 그의 둘레에서 녹아 사라지고, 그는 하늘의 별처럼 홀로 서 있었다.",
+      "source": "『싯다르타』, 1부, 깨어남",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "찾으려 하지 않고 이렇게 단순하게, 이렇게 아이처럼 바라보면 세상은 아름다웠다.",
+      "source": "『싯다르타』, 2부, 카말라",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "모든 것은 늘 있었는데 그가 보지 못했다. 그가 거기에 없었던 것이다.",
+      "source": "『싯다르타』, 2부, 카말라",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "사랑은 구걸할 수도, 살 수도, 선물로 받을 수도, 길에서 주울 수도 있어요. 하지만 빼앗을 수는 없어요.",
+      "source": "『싯다르타』, 카말라",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "나는 생각할 수 있습니다. 나는 기다릴 수 있습니다. 나는 단식할 수 있습니다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "글쓰기는 좋고, 생각하기는 더 좋다. 영리함은 좋고, 참을성은 더 좋다.",
+      "source": "『싯다르타』, 싯다르타가 적은 글",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "진짜 삶은 그에게 닿지 않은 채 곁을 흘러가고 있었다.",
+      "source": "『싯다르타』, 2부, 어린아이 같은 사람들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "당신 안에는 고요한 피난처가 있어요. 언제든 그리로 들어가 편히 머물 수 있지요. 나도 그럴 수 있듯이.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "사람들은 대부분 떨어지는 나뭇잎 같아요. 바람에 날리고 맴돌고 흔들리다가 땅으로 떨어지지요.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그러나 몇몇은 별과 같아서 정해진 길을 가요. 어떤 바람도 닿지 못하고, 자기 안에 자기의 법칙과 길이 있지요.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "우리 같은 사람들은 사랑을 못 하는지도 몰라요. 어린아이 같은 사람들은 할 수 있지요. 그게 그들의 비밀이에요.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "피로가 베일처럼, 옅은 안개처럼 내려앉았다. 날마다 조금 더 짙게, 달마다 조금 더 흐리게, 해마다 조금 더 무겁게.",
+      "source": "『싯다르타』, 2부, 윤회",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "난파한 사람이 물가에 선 것처럼, 그는 홀로 텅 빈 채 서 있었다.",
+      "source": "『싯다르타』, 2부, 윤회",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "나는 길 위에 있네. 부자였지만 이제는 아니고, 내일 무엇이 될지는 나도 모르네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "전에 그토록 앓았던 것은, 아무것도 아무도 사랑할 수 없었기 때문이었다.",
+      "source": "『싯다르타』, 2부, 강가에서",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "이제 젊지도 않고 머리도 반쯤 세었는데, 지금 나는 다시 처음부터, 아이에서부터 시작한다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "다시 아이가 되어 새로 시작하기 위해, 나는 그토록 많은 어리석음과 잘못과 환멸을 지나와야 했다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그래도 그것이 옳았다. 내 마음이 그렇다고 말하고, 내 눈이 웃는다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "너는 네 가슴속 새가 노래하는 소리를 들었고, 그 새를 따라갔다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "알아야 할 것은 모두 직접 맛보는 것이 좋다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "안 지는 오래되었지만, 겪은 것은 이제야였다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "물은 흐르고 또 흘렀다. 쉼 없이 흐르면서도 늘 거기 있었고, 늘 같으면서도 순간마다 새로웠다.",
+      "source": "『싯다르타』, 2부, 뱃사공",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "하지만 모든 삶이, 모든 일이 아름답지 않나요?",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그는 한마디도 놓치지 않았고, 조급해하지 않았고, 칭찬도 꾸중도 얹지 않았다. 그저 들었다.",
+      "source": "『싯다르타』, 2부, 뱃사공",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "들을 줄 아는 사람은 드뭅니다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "당신은 벌써 물에게서 배웠어요. 아래로 향하는 것, 가라앉는 것, 깊이를 찾는 것이 좋다는 것을.",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "강에게는 현재만 있을 뿐, 과거라는 그림자도 미래라는 그림자도 없다는 것이지요?",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "모든 괴로움은 시간이 아니었던가. 스스로를 괴롭히는 일도, 두려워하는 일도 모두 시간이 아니었던가.",
+      "source": "『싯다르타』, 2부, 뱃사공",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "당신은 당신인데, 당신이 아니에요.",
+      "source": "『싯다르타』, 카말라",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그는 그 어느 때보다 깊이 느꼈다. 모든 생명은 부서지지 않으며, 모든 순간은 영원하다는 것을.",
+      "source": "『싯다르타』, 2부, 뱃사공",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "부드러움은 단단함보다 강하고, 물은 바위보다 강하고, 사랑은 폭력보다 강하지요.",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "당신은 그 아이를 사랑이라는 끈으로 묶고 있지 않나요?",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "어떤 아버지가, 어떤 스승이 그를 막을 수 있었나요? 스스로 삶을 살고, 스스로 쓴 잔을 마시고, 스스로 길을 찾는 일을.",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그 아이를 위해 열 번을 죽는다 해도, 그 아이 운명의 가장 작은 조각 하나 덜어 줄 수 없을 거예요.",
+      "source": "『싯다르타』, 바수데바",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그도 늦게야, 평생에 한 번 이 가장 강하고 가장 이상한 열정을 느꼈다. 비참하게 괴로웠지만, 그래도 행복했다.",
+      "source": "『싯다르타』, 2부, 아들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그가 강에게서 배운 것은 이 하나였다. 기다리는 것, 참는 것, 귀 기울이는 것.",
+      "source": "『싯다르타』, 2부, 아들",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그는 이제 사람들을 예전과 다르게 보았다. 덜 영리하게, 덜 거만하게, 대신 더 따뜻하게.",
+      "source": "『싯다르타』, 2부, 옴",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "끝까지 앓고 풀어내지 못한 것은 모두 되돌아왔다. 같은 괴로움을 몇 번이고 다시 겪어야 했다.",
+      "source": "『싯다르타』, 2부, 옴",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "모든 목소리, 모든 목표, 모든 그리움, 모든 괴로움, 모든 기쁨, 모든 선과 악. 그 모두가 함께 세상이었다.",
+      "source": "『싯다르타』, 2부, 옴",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그의 상처는 꽃을 피웠고, 그의 괴로움은 빛을 냈다.",
+      "source": "『싯다르타』, 2부, 옴",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그때 싯다르타는 운명과 싸우기를 멈추었고, 괴로워하기를 멈추었다.",
+      "source": "『싯다르타』, 2부, 옴",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "너무 많이 찾고 계신 것은 아닐까요? 찾느라 발견하지 못하시는 것은 아닐까요?",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "찾는다는 것은 목표가 있다는 뜻입니다. 그러나 발견한다는 것은 자유롭고, 열려 있고, 목표가 없다는 뜻입니다.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "많이 변해야 하는 사람들이 있네. 온갖 옷을 입어 보아야 하는 사람들. 나도 그중 하나라네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "지식은 전할 수 있지만 지혜는 전할 수 없네. 찾을 수도 있고 살아 낼 수도 있지만, 말하고 가르칠 수는 없네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "모든 진리는 그 반대도 똑같이 진리라네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "온전히 거룩한 사람도, 온전히 죄 많은 사람도 없다네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "내가 바라고 상상한 세상과 견주기를 그만두고, 세상을 있는 그대로 두고 사랑하는 법을 배워야 했네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "말은 숨은 뜻에 이롭지 않네. 입 밖에 내는 순간 모든 것은 조금 달라지고, 조금 어긋난다네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "내게는 사랑이 무엇보다 중요해 보이네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "내게 중요한 것은 오직 세상을 사랑할 수 있는 것이네. 세상을 얕보지 않고, 세상도 나도 미워하지 않는 것이네.",
+      "source": "『싯다르타』, 싯다르타",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "내 길에 지니고 갈 것을 하나 주게. 내 길은 자주 힘들고, 자주 어둡다네.",
+      "source": "『싯다르타』, 고빈다",
+      "book": "siddhartha",
+      "kind": "saved",
+      "note": ""
+    },
+    {
+      "text": "그 미소는 그가 살면서 사랑했던 모든 것을, 소중하고 거룩했던 모든 것을 떠올리게 했다.",
+      "source": "『싯다르타』, 2부, 마지막 장면",
+      "book": "siddhartha",
       "kind": "saved",
       "note": ""
     }
