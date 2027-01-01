@@ -76,9 +76,11 @@
   .run h3{font-size:14px;color:var(--gray)}
   .run h3 a{color:var(--rose)}
   .q{display:block;width:100%;padding:13px 0;font-size:17px;line-height:1.7}
-  .q+.q,.meta+.q{border-top:1px solid var(--line)}
+  .item+.item{border-top:1px solid var(--line)}
+  .item .q{padding-bottom:2px}
+  .item .meta{margin:2px 0 0}
+  .acts{display:flex;flex-wrap:wrap;column-gap:24px}
   .q:hover{color:var(--rose)}
-  .run .meta{margin:-8px 0 12px}
   #lines{scroll-margin-top:72px}
   .found .run:first-of-type{margin-top:12px}
   .today{margin-top:16px;padding-bottom:14px}
@@ -145,8 +147,9 @@ const by=(b,x)=>[b.author,x].filter(Boolean).map(esc).join(', ');
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 // 책 안에서는 책 제목을 빼고 누구의 말인지만 보여 준다
 const inBook=q=>{if(!q.book)return q.source;const n=bk(q.book).title,t=`『${n}』`;return q.source.startsWith(t+', ')?q.source.slice(t.length+2):[t,n].includes(q.source)?'':q.source};
-// 같은 사람의 말이 이어지면 이름은 한 번만 적는다. 문장을 누르면 복사된다
-const line=q=>`<button type="button" class="q" data-copy="${esc(q.text)}">${esc(q.text)}</button>${[q.note,q.added].filter(Boolean).map(t=>`<p class="meta">${esc(t)}</p>`).join('')}`;
+// 같은 사람의 말이 이어지면 이름은 한 번만 적는다. 문장을 누르면 복사되고, 바로 밑에서 그 문장을 PNG로 받는다
+const png=q=>`<button type="button" class="go" data-png="${D.quotes.indexOf(q)}">PNG 저장</button>`;
+const line=q=>`<div class="item"><button type="button" class="q" data-copy="${esc(q.text)}">${esc(q.text)}</button>${[q.note,q.added].filter(Boolean).map(t=>`<p class="meta">${esc(t)}</p>`).join('')}${png(q)}</div>`;
 function runs(list,link){
   const out=[];
   for(const q of list){
@@ -187,7 +190,7 @@ function pickView(){
   return `<div class="pick"><h2>오늘의 문장</h2><div class="dots">${all.map((_,k)=>`<button type="button" data-nth="${k}" aria-pressed="${k===nth}" aria-label="문장 ${k+1}"><span>${k+1}</span></button>`).join('')}</div></div>
   <button type="button" class="big${q.text.length>45?' long':''}" data-copy="${esc(q.text)}">${esc(q.text)}</button>
   <a class="whose" href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b>${w?`<span class="meta">${esc(w)}</span>`:''}</span></a>
-  <button type="button" class="go" data-shuffle>다른 문장 보기</button>`;
+  <div class="acts">${png(q)}<button type="button" class="go" data-shuffle>다른 문장 보기</button></div>`;
 }
 const part=p=>`<div class="part">${p.label?`<h3>${esc(p.label)}</h3>`:''}${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
 const opened=new Set();
@@ -226,11 +229,48 @@ function fromHash(){
   if(!first)$('main').focus({preventScroll:true});
   fresh=false;
 }
+// 문장 하나를 네모닉 메모지(폭 80mm)에 맞춘 흑백 그림으로 만든다. 길이는 문장에 맞춰 늘어난다
+const MM=16,cx=document.createElement('canvas').getContext('2d'),face=z=>`700 ${z*MM}px NSR,"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+function cut(s,z,max){ // max(mm)에 맞춰 낱말 단위로 줄을 나눈다
+  cx.font=face(z);const fit=t=>cx.measureText(t).width/MM<=max,out=[];let l='';
+  for(const w of s.split(/\s+/)){
+    if(fit(l?l+' '+w:w)){l=l?l+' '+w:w;continue}
+    if(l)out.push(l);l='';
+    for(const c of w){if(l&&!fit(l+c)){out.push(l);l=''}l+=c}
+  }
+  return [...out,l];
+}
+// 줄 수는 그대로 두고 줄 길이를 고르게 맞춰, 마지막 줄에 한두 글자만 남지 않게 한다
+function even(s,z,max){const n=cut(s,z,max).length;let lo=max/2,hi=max;while(n>1&&hi-lo>.3){const m=(lo+hi)/2;cut(s,z,m).length>n?lo=m:hi=m}return cut(s,z,hi)}
+function credit(q){const w=inBook(q);if(!q.book&&/^명언$|출처를 모르는|고르다가|고른 문장/.test(q.source))return ''; // 출처가 아닌 설명은 종이에 찍지 않는다
+  return q.book&&q.kind!=='mine'&&q.kind!=='written'?[`『${bk(q.book).title}』`,w||bk(q.book).author].join(', '):q.source}
+function paper(q){
+  const W=80,P=6,z=q.text.length>90?5.2:6,row=z*1.65,from=credit(q).trim();
+  const L=q.text.split('\n').flatMap(t=>even(t.trim(),z,W-P*2)),C=from?even(from,4.2,W-P*2):[];
+  const H=Math.ceil(P*2+6+L.length*row+(C.length?2.5+C.length*6.5:0)),cv=document.createElement('canvas');
+  cv.width=W*MM;cv.height=H*MM;const c=cv.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#000';c.textBaseline='middle';
+  c.fillRect(P*MM,P*MM,9*MM,.8*MM);
+  let y=P+5;const put=(t,z,h)=>{c.font=face(z);c.fillText(t,P*MM,(y+h/2)*MM);y+=h};
+  L.forEach(t=>put(t,z,row));y+=2.5;C.forEach(t=>put(t,4.2,6.5));
+  const im=c.getImageData(0,0,cv.width,cv.height),d=im.data; // 회색 점까지 없애 완전한 흑백으로
+  for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=d[i]<140?0:255;
+  c.putImageData(im,0,0);return cv;
+}
+// 휴대폰에서는 공유 창(이미지 저장, 네모닉 앱)을 열고, 컴퓨터에서는 바로 내려받는다
+async function savePng(q){
+  try{await document.fonts.load(face(6),q.text)}catch(e){}
+  const b=await new Promise(r=>paper(q).toBlob(r,'image/png'));if(!b)return toast('PNG를 만들지 못했어요');
+  const name=(q.text.replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,24).trim()||'문장')+'.png',f=new File([b],name,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast('PNG로 저장했어요');
+}
 let timer;
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-copy]'),a=e.target.closest('a[href^="#"]');
   if(c)(navigator.clipboard?navigator.clipboard.writeText(c.dataset.copy):Promise.reject()).then(()=>toast('문장을 복사했어요'),()=>toast('복사가 안 돼요. 길게 눌러 복사하세요'));
+  const g=e.target.closest('[data-png]');if(g)savePng(D.quotes[+g.dataset.png]);
   if(e.target.closest('[data-jump]')){$('lines').scrollIntoView();$('lines').focus({preventScroll:true})}
   const o=e.target.closest('[data-open]');
   if(o){const y=scrollY;opened.add(o.dataset.open);$('lines').innerHTML=linesOf(o.dataset.open);scrollTo(0,y);$('lines').focus({preventScroll:true})}
