@@ -242,7 +242,8 @@ const opened=new Set();
 function linesOf(id){
   const list=of(id), passages=list.filter(q=>q.part);
   const edition=['kokoro','no-longer-human'].includes(id)?'일본어 원문':'영어 번역본';
-  const main=passages.length?`<section class="panel sec"><h2>작품 순서로 읽는 문장</h2><p class="hint">추천 문장은 ${edition}에서 옮겼어요. 소장한 책과 표현이 다를 수 있어요.</p>${runs(passages)}</section>`:'';
+  const note=id==='notebook'?'1부는 까치 용경식 번역본의 교보문고 미리보기에서 발췌했고, 2·3부는 프랑스어 인용문에서 직접 옮겼어요.':'추천 문장은 '+edition+'에서 옮겼어요. 소장한 책과 표현이 다를 수 있어요.';
+  const main=passages.length?`<section class="panel sec"><h2>작품 순서로 읽는 문장</h2><p class="hint">${note}</p>${runs(passages)}</section>`:'';
   return main+KINDS.map(([k,t,n])=>{const x=list.filter(q=>!q.part&&q.kind===k);if(!x.length)return '';
     const hint=k==='saved'?NOTE[id==='etc'?'etc':'book']:n.replace('{판본}', ['kokoro','no-longer-human'].includes(id)?'일본어 원문':'영어 번역본'),cut=k==='saved'&&!opened.has(id)&&x.length>FEW;
     return `<section class="panel sec"><h2>${t}</h2>${hint?`<p class="hint">${hint}</p>`:''}${runs(cut?x.slice(0,FEW):x)}${cut?`<button type="button" class="go" data-open="${esc(id)}">${t} ${x.length}개 모두 보기</button>`:''}</section>`}).join('');
