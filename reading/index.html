@@ -176,7 +176,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FEW=6; // 골라 둔 문장 중 먼저 보여 주는 개수
 let D,book=null,word='';
 const ETC={id:'etc',title:'명언과 대사',author:'책 밖에서 만난 문장',cover:'covers/etc.svg',tone:'#ffffff',ink:'#3a2430'};
-const KINDS=[['found','좋았던 문장',''],['mine','내가 쓴 문장',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.'],['suggested','밑줄을 그었을 것 같은 문장','독서 노트에 남긴 글을 읽고 ChatGPT가 일본어 원문에서 골라 옮겼어요. 갖고 있는 책과 표현이 다를 수 있어요.'],['saved','골라 둔 문장','']];
+const KINDS=[['found','좋았던 문장',''],['mine','내가 쓴 문장',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.'],['suggested','밑줄을 그었을 것 같은 문장','독서 노트에 남긴 글을 읽고 ChatGPT가 {판본}에서 골라 옮겼어요. 갖고 있는 책과 표현이 다를 수 있어요.'],['saved','골라 둔 문장','']];
 const NOTE={etc:'찾아 달라고 해서 모아 둔 명언이에요. 뜻을 살려 옮긴 말이라 출간된 번역과 다를 수 있어요.',book:'Claude가 원문을 읽고 골라 옮긴 문장이에요. 갖고 있는 책의 번역과는 표현이 다를 수 있어요.'};
 const rank=q=>KINDS.findIndex(k=>k[0]===q.kind);
 const of=id=>D.quotes.filter(q=>id==='etc'?!q.book:q.book===id).sort((a,b)=>rank(a)-rank(b));
@@ -239,7 +239,7 @@ const part=p=>`<div class="part">${p.label?`<h3>${esc(p.label)}</h3>`:''}${p.tex
 const opened=new Set();
 function linesOf(id){
   return KINDS.map(([k,t,n])=>{const x=of(id).filter(q=>q.kind===k);if(!x.length)return '';
-    const hint=k==='saved'?NOTE[id==='etc'?'etc':'book']:n,cut=k==='saved'&&!opened.has(id)&&x.length>FEW;
+    const hint=k==='saved'?NOTE[id==='etc'?'etc':'book']:n.replace('{판본}', ['kokoro','no-longer-human'].includes(id)?'일본어 원문':'영어 번역본'),cut=k==='saved'&&!opened.has(id)&&x.length>FEW;
     return `<section class="panel sec"><h2>${t}</h2>${hint?`<p class="hint">${hint}</p>`:''}${runs(cut?x.slice(0,FEW):x)}${cut?`<button type="button" class="go" data-open="${esc(id)}">${t} ${x.length}개 모두 보기</button>`:''}</section>`}).join('');
 }
 // 책 한 권의 모든 것: 한 줄 기록, 독후감, 문장
