@@ -34,21 +34,47 @@
   header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:12px;padding-top:8px;padding-bottom:8px}
   .name{display:flex;align-items:center;min-height:44px;font-size:18px;font-weight:700}
   header .go{white-space:nowrap}
+  header nav{display:flex;gap:18px}
   .page{padding-top:12px;padding-bottom:72px}
   .panel{background:var(--well);border-radius:24px;padding:24px 22px}
   .cover{display:block;container-type:inline-size;aspect-ratio:300/402;border-radius:12px;background:center/cover;overflow:hidden;font-style:normal}
   .cover span{display:block;padding:9cqw 9cqw 0;font-size:12cqw;font-weight:700;line-height:1.25}
   .cover .long{padding:8cqw 24cqw 0 9cqw;font-size:9.6cqw}
-  /* 서재 */
-  .now{display:grid;grid-template-columns:116px 1fr;gap:20px;align-items:center}
-  .now strong{display:block;color:var(--rose);font-size:15px}
-  .now h2{font-size:25px;margin-bottom:8px}
-  .books{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 16px;margin:12px 0 40px}
-  .books p{margin-top:8px;font-weight:700;font-size:15px;line-height:1.5}
-  .books p+p{margin-top:0;font-weight:400;font-size:14px}
-  .books a:hover .cover,.rows a:hover .cover{outline:3px solid var(--rose);outline-offset:2px}
+  /* 서재: 위에는 꺼낸 책, 아래에는 책등. 책등의 폭은 모은 문장 수다 */
+  .out{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:center;min-height:244px;padding:18px 20px}
+  .out:hover h2{color:var(--rose)}
+  .out small{display:block;font-size:14px;font-weight:700;color:var(--rose)}
+  .out h2{font-size:23px;line-height:1.3}
+  .out .word{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:6px 0 2px;font-size:15px;line-height:1.55}
+  .sum{display:flex;flex-wrap:wrap;column-gap:16px;margin:20px 2px 0;font-weight:700}
+  .sum b{color:var(--rose)}
+  .shelf{display:flex;flex-wrap:wrap;gap:0 14px}
+  .shelf section{flex:1 1 auto;max-width:100%}
+  .shelf h3{font-size:13px;color:var(--gray);line-height:1.4;padding:6px 2px 0}
+  .spines{display:flex;flex-wrap:wrap;gap:0 3px;background:repeating-linear-gradient(transparent 0 228px,#d98ba5 228px 235px)}
+  .spine{display:flex;align-items:flex-end;width:calc(42px + var(--n)*.4px);height:228px;margin-bottom:7px}
+  .spine i{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;height:var(--h);padding:12px 0 8px;border-radius:5px 5px 2px 2px;font-style:normal;font-weight:700;transition:transform .2s ease-out}
+  .spine span{writing-mode:vertical-rl;white-space:nowrap;font-size:15px;line-height:1.2;letter-spacing:-.02em}
+  .spine em{font-style:normal;font-size:13px;line-height:1}
+  .spine .mark::before{content:"";position:absolute;right:9px;bottom:100%;width:8px;height:11px;background:var(--rose)}
+  .key{margin:10px 2px 0}
+  .spine:hover i{transform:translateY(-4px)}
+  .spine[aria-pressed=true] i{transform:translateY(-12px);box-shadow:0 0 0 3px var(--rose)}
+  @media(prefers-reduced-motion:reduce){.spine i{transition:none}}
+  /* 마음으로 찾기 */
+  .look{margin-top:28px}
   .look h2{color:var(--rose);font-size:15px}
-  .look p{margin:8px 0 12px;font-size:20px;font-weight:700;line-height:1.7}
+  .look>p{margin:8px 0 4px;font-size:19px;font-weight:700;line-height:1.65}
+  .look input[type=search]{background:var(--ground);margin-top:18px}
+  .moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .moods a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:99px;background:var(--ground);font-weight:700}
+  .moods small{font-size:13px;font-weight:400;color:var(--gray)}
+  .moods a:hover{color:var(--rose)}
+  .moods a[aria-current]{background:var(--rose);color:#fff}
+  .moods a[aria-current] small{color:#fff}
+  .feel{margin:8px 4px 20px}
+  .feel h1{font-size:32px;line-height:1.3}
+  .feel .moods a:not([aria-current]){background:var(--well)}
   /* 문장: 다섯 개 중 하나를 크게. 동그라미를 누르면 바뀐다 */
   .pick{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .pick h2{color:var(--rose);font-size:15px}
@@ -65,7 +91,6 @@
   .rows{margin-top:32px}
   .rows a{display:flex;align-items:center;gap:14px;padding:10px 0}
   .rows .cover{width:48px}
-  .find{display:block;margin-bottom:14px}
   input[type=search]{width:100%;height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--well);font-size:16px;-webkit-appearance:none}
   input::-webkit-search-cancel-button{display:none}
   input::placeholder{color:var(--gray);opacity:1}
@@ -85,7 +110,6 @@
   .found .run:first-of-type{margin-top:12px}
   .today{margin-top:16px;padding-bottom:14px}
   .today .go{margin-top:8px}
-  .all{margin-top:36px}
   .found{margin-top:16px}
   .found .rows{margin-top:8px}
   /* 책 한 권 */
@@ -103,9 +127,7 @@
   .turn a:hover{color:var(--rose)}
   .turn .next{margin-left:auto;text-align:right}
   .empty{margin:20px 4px 0}
-  /* 오른쪽 가장자리의 탭과, 누르면 열리는 PNG 만들기 창 */
-  #tab{position:fixed;right:0;top:42%;z-index:3;padding:18px 9px;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-.02em;background:var(--rose);color:#fff;font-weight:700;font-size:15px;line-height:1.3;border-radius:14px 0 0 14px}
-  #tab span{text-orientation:sideways}
+  /* 맨 위에서 여는 PNG 만들기 창 */
   #maker{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;background:var(--well)}
   .mk-top,.mk-end{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 20px}
   .mk-end{padding-bottom:calc(12px + env(safe-area-inset-bottom));padding-top:12px;border-top:1px solid var(--line)}
@@ -134,14 +156,14 @@
   @media(min-width:900px){#maker{left:auto;width:420px}body.making{padding-right:420px}}
   #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 22px;border-radius:99px;font-size:15px;visibility:hidden;z-index:9;white-space:nowrap}
   #toast.on{visibility:visible}
-  @media(max-width:359px){.book{grid-template-columns:104px 1fr}.now{grid-template-columns:96px 1fr;gap:16px}}
+  @media(max-width:359px){.book{grid-template-columns:104px 1fr}.out{grid-template-columns:92px 1fr;gap:16px}header nav{gap:12px}}
   @media(min-width:720px){
     .page{padding-top:24px}
     .panel{padding:36px 40px;border-radius:28px}
-    .now{grid-template-columns:170px 1fr;gap:36px}
-    .now h2{font-size:34px}
-    .books{grid-template-columns:repeat(4,1fr);gap:32px 24px;margin:16px 0 48px}
-    .look p{font-size:23px}
+    .out{grid-template-columns:150px 1fr;gap:36px;min-height:270px;padding:28px 36px}
+    .out h2{font-size:32px}
+    .out .word{font-size:18px}
+    .look>p{font-size:23px}
     .big{font-size:32px;min-height:5.6em;padding:22px 0 28px}.big.long{font-size:26px;min-height:6.9em}
     .rows div{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
     .book{grid-template-columns:190px 1fr;gap:36px}
@@ -152,9 +174,8 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="name" href="#">효주의 독서 노트</a><a class="go" id="back" data-back href="#" hidden>책장으로</a></div></header>
+<header><div class="wrap"><a class="name" href="#">효주의 독서 노트</a><nav aria-label="메뉴"><button type="button" class="go" id="seek">찾기</button><a class="go" id="back" data-back href="#" hidden>책장으로</a><button type="button" class="go" id="tab" aria-expanded="false" aria-controls="maker">PNG 만들기</button></nav></div></header>
 <main id="main" tabindex="-1"></main>
-<button type="button" id="tab" aria-expanded="false" aria-controls="maker" aria-label="PNG 만들기"><span>PNG</span> 만들기</button>
 <aside id="maker" aria-label="PNG 만들기" tabindex="-1" hidden>
 <div class="mk-top"><h2>PNG 만들기</h2><button type="button" class="go" id="mk-close">닫기</button></div>
 <div class="mk-in">
@@ -172,9 +193,10 @@
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// 화면은 둘뿐: 첫 화면과, 한 권의 기록이 모두 모이는 #book/<id>
+// 화면은 셋: 첫 화면, 한 권의 기록이 모두 모이는 #book/<id>, 같은 마음의 문장이 모이는 #mood/<마음>
 const FEW=6; // 골라 둔 문장 중 먼저 보여 주는 개수
-let D,book=null,word='';
+let D,book=null,mood=null,sel=null,word='';
+const MOODS=['불안','외로움','그리움','슬픔','지침','나 자신','사랑','다정함','기쁨','삶','죽음'];
 const ETC={id:'etc',title:'명언과 대사',author:'책 밖에서 만난 문장',cover:'covers/etc.svg',tone:'#ffffff',ink:'#3a2430'};
 const KINDS=[['found','좋았던 문장',''],['mine','내가 쓴 문장',''],['written','글을 다듬다가 고른 문장','책의 구절이 아니라, 글을 함께 다듬으며 Claude가 제안한 문장 중에서 고른 것이에요.'],['suggested','밑줄을 그었을 것 같은 문장','독서 노트에 남긴 글을 읽고 ChatGPT가 {판본}에서 골라 옮겼어요. 갖고 있는 책과 표현이 다를 수 있어요.'],['saved','골라 둔 문장','']];
 const NOTE={etc:'찾아 달라고 해서 모아 둔 명언이에요. 뜻을 살려 옮긴 말이라 출간된 번역과 다를 수 있어요.',book:'Claude가 원문을 읽고 골라 옮긴 문장이에요. 갖고 있는 책의 번역과는 표현이 다를 수 있어요.'};
@@ -206,26 +228,39 @@ function runs(list,link){
 }
 const reviewOf=id=>D.reviews.find(r=>r.book===id);
 const withQuotes=()=>[...inOrder(),ETC].filter(b=>of(b.id).length);
-// 표지 아래에 그 책 안에 무엇이 있는지 적는다
 const has=id=>[reviewOf(id)&&'독후감',of(id).length&&`문장 ${of(id).length}개`].filter(Boolean).join(', ');
-const card=b=>`<a href="#book/${esc(b.id)}">${cover(b)}<p>${esc(b.title)}</p><p class="meta">${esc(b.author)}</p>${has(b.id)?`<p class="meta">${has(b.id)}</p>`:''}</a>`;
-function homeList(){
-  const l=D.looking_for,now=D.books.find(b=>b.status==='읽는 중');
-  if(word.trim())return found();
-  return `${now?`<a class="panel now" href="#book/${esc(now.id)}">${cover(now)}<div><strong>지금 읽는 책</strong><h2>${esc(now.title)}</h2><p>${esc(now.note||now.author)}</p></div></a>`:''}
-  <section class="panel today" id="pick">${pickView()}</section>
-  <h2 class="all">책장</h2>
-  <div class="books">${[...inOrder().filter(b=>b!==now),...(of('etc').length?[ETC]:[])].map(card).join('')}</div>
-  ${l?`<section class="panel look"><h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><span class="meta">${esc(l.about)}</span></section>`:''}`;
-}
+// 책장에서 꺼낸 책. 처음에는 읽는 중인 책이 나와 있다
+const chosen=()=>bk(sel||(D.books.find(b=>b.status==='읽는 중')||D.books[0]).id);
+function outView(){const b=chosen(),w=b.said?`“${b.said}”`:b.note;
+  return `<a class="panel out" href="#book/${esc(b.id)}">${cover(b)}<div><small>${esc(b.status==='읽는 중'?'지금 읽는 책':b.id==='etc'?'책 밖에서':shelfOf(b))}</small><h2>${esc(b.title)}</h2><span class="meta">${esc(b.author)}</span>${w?`<p class="word">${esc(w)}</p>`:''}<span class="go">${has(b.id)?has(b.id)+' 보기':'책 기록 보기'}</span></div></a>`}
+// 책등: 폭은 모은 문장 수, 위로 나온 책갈피는 독후감. 높이는 책마다 조금씩 다르다
+const TALL=[204,208,192,202,196];
+const spine=(b,i)=>{const n=of(b.id).length;return `<button type="button" class="spine" data-spine="${esc(b.id)}" aria-pressed="${b===chosen()}" aria-label="${esc([b.title,has(b.id)].filter(Boolean).join(', '))}" style="--n:${Math.min(n,70)};--h:${TALL[i%5]}px"><i${reviewOf(b.id)?' class="mark"':''} style="background:${esc(b.tone||'#fff')};color:${esc(b.tone?b.ink||'#fff':'#3a2430')}"><span>${esc(b.title)}</span>${n?`<em>${n}</em>`:''}</i></button>`};
+function shelfView(){let i=0;
+  const row=(name,bs)=>`<section><div class="spines">${bs.map(b=>spine(b,i++)).join('')}</div><h3>${esc(name)}</h3></section>`;
+  return shelves().map(s=>row(s,D.books.filter(b=>shelfOf(b)===s))).join('')+(of('etc').length?row('책 밖에서',[ETC]):'')}
+const feels=m=>D.quotes.filter(q=>q.mood===m);
+const moodLinks=()=>`<nav class="moods" aria-label="마음으로 찾기">${MOODS.filter(m=>feels(m).length).map(m=>`<a href="#mood/${encodeURIComponent(m)}"${m===mood?' aria-current="page"':''}>${m}<small>${feels(m).length}</small></a>`).join('')}</nav>`;
+const homeList=()=>word.trim()?found():`${moodLinks()}`;
 // 책 제목, 저자, 독후감, 문장을 한 번에 찾는다
 function found(){
   const hit=(...x)=>norm(x.flat().filter(Boolean).join(' ')).includes(norm(word));
   const bs=inOrder().filter(b=>hit(b.title,b.author,b.note,b.said,D.reviews.filter(r=>r.book===b.id).flatMap(r=>r.parts.flatMap(p=>p.text))));
   const m=D.quotes.filter(q=>hit(q.text,q.source,q.note));
-  return `<button type="button" class="go" data-clear>검색 지우기</button>${bs.length?`<section class="panel found"><h2>찾은 책 ${bs.length}권</h2><div class="rows">${bs.map(b=>`<a href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b><span class="meta">${esc(has(b.id)||b.author)}</span></span></a>`).join('')}</div></section>`:''}${m.length?`<section class="panel found"><h2>찾은 문장 ${m.length}개</h2>${runs(m,true)}</section>`:''}${bs.length||m.length?'':'<p class="empty">찾는 내용이 없어요. 다른 단어로 검색해 보세요.</p>'}`;
+  return `<button type="button" class="go" data-clear>검색 지우기</button>${bs.length?`<section class="found"><h2>찾은 책 ${bs.length}권</h2><div class="rows">${bs.map(b=>`<a href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b><span class="meta">${esc(has(b.id)||b.author)}</span></span></a>`).join('')}</div></section>`:''}${m.length?`<section class="found"><h2>찾은 문장 ${m.length}개</h2>${runs(m,true)}</section>`:''}${bs.length||m.length?'':'<p class="empty">찾는 내용이 없어요. 다른 단어로 검색해 보세요.</p>'}`;
 }
-const homeView=()=>`<div class="wrap page"><label class="find"><input type="search" id="search" placeholder="책, 문장, 독후감 검색" aria-label="책, 문장, 독후감 검색" value="${esc(word)}"></label><div id="list">${homeList()}</div></div>`;
+function homeView(){const l=D.looking_for,now=D.books.filter(b=>b.status==='읽는 중').length;
+  return `<div class="wrap page"><div id="out">${outView()}</div>
+  <p class="sum"><span>읽은 책 <b>${D.books.length-now}</b>권</span><span>독후감 <b>${new Set(D.reviews.map(r=>r.book)).size}</b>편</span><span>문장 <b>${D.quotes.length}</b>개</span></p>
+  <div class="shelf">${shelfView()}</div>
+  <p class="hint key">두꺼운 책일수록 모아 둔 문장이 많아요. 위로 나온 책갈피는 독후감을 쓴 책이에요.</p>
+  <section class="panel look">${l?`<h2>내가 책에서 찾는 것</h2><p>${esc(l.text)}</p><span class="meta">${esc(l.about)}</span>`:''}
+  <input type="search" id="search" placeholder="책, 문장, 독후감 검색" aria-label="책, 문장, 독후감 검색" value="${esc(word)}"><div id="list">${homeList()}</div></section>
+  <section class="panel today" id="pick">${pickView()}</section></div>`}
+// 같은 마음의 문장을 책마다 묶어서 보여 준다
+function moodView(){const list=feels(mood);
+  return `<div class="wrap page"><div class="feel"><h1>${mood}</h1><p class="hint">문장 ${list.length}개. 마음은 Claude가 문장을 읽고 나눈 거예요.</p>${moodLinks()}</div>
+  ${[...inOrder(),ETC].map(b=>[b,list.filter(q=>(q.book||'etc')===b.id)]).filter(x=>x[1].length).map(([b,qs])=>`<section class="panel sec"><a class="whose" href="#book/${esc(b.id)}">${cover(b)}<span><b>${esc(b.title)}</b><span class="meta">${esc(b.author)}</span></span></a>${runs(qs)}</section>`).join('')}</div>`}
 const from1=q=>q.kind==='mine'||q.kind==='written'?KINDS[rank(q)][1]:inBook(q);
 // 날마다 다섯 문장. 책을 돌아가며 하나씩 고르고, "다른 문장 보기"를 누르면 다음 다섯으로 넘어간다
 let turn=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),nth=0;
@@ -259,20 +294,23 @@ function bookView(){
   <div class="turn">${p?`<a href="#book/${esc(p.id)}"><small>이전 책</small>${esc(p.title)}</a>`:''}${q?`<a class="next" href="#book/${esc(q.id)}"><small>다음 책</small>${esc(q.title)}</a>`:''}</div></div>`;
 }
 function render(){
-  $('back').hidden=!book;
-  $('main').innerHTML=book?bookView():homeView();
-  document.title=[book&&bk(book).title,'효주의 독서 노트'].filter(Boolean).join(' | ');
+  $('back').hidden=!book&&!mood;$('seek').hidden=!!(book||mood);
+  $('main').innerHTML=book?bookView():mood?moodView():homeView();
+  document.title=[book&&bk(book).title,mood,'효주의 독서 노트'].filter(Boolean).join(' | ');
 }
 // 링크로 들어가면 맨 위에서, 뒤로 돌아오면 보던 자리에서 시작한다
 const spot={};let at=null,key='',fresh=false;
 history.scrollRestoration='manual';
 addEventListener('scroll',()=>{if(at!==null&&at===location.hash)spot[key]=scrollY},{passive:true});
 function fromHash(){
-  const h=decodeURIComponent(location.hash.slice(1)),first=at===null;
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const first=at===null;
   // 예전 탭 주소(#library, #quotes, #reviews)는 첫 화면으로, #quotes/<id>는 그 책으로 연다
   const m=h.match(/^(book|quotes)\/(.+)$/);
   book=m&&[...D.books,ETC].some(b=>b.id===m[2])?m[2]:null;
-  at=location.hash;key=book?'book/'+book:'home';
+  const f=h.match(/^mood\/(.+)$/);
+  mood=f&&MOODS.includes(f[1])?f[1]:null;if(book)sel=book;
+  at=location.hash;key=book?'book/'+book:mood?'mood/'+mood:'home';
   const y=fresh?0:spot[key]||0;
   render();scrollTo(0,y);
   if(book&&!$('maker').hidden&&of(book).length&&mk.id!==book){mk.id=book;mkBook();mkShow()}
@@ -410,6 +448,10 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-copy]'),a=e.target.closest('a[href^="#"]');
   if(c)(navigator.clipboard?navigator.clipboard.writeText(c.dataset.copy):Promise.reject()).then(()=>toast('문장을 복사했어요'),()=>toast('복사가 안 돼요. 길게 눌러 복사하세요'));
   const g=e.target.closest('[data-png]');if(g)savePng([D.quotes[+g.dataset.png]]);
+  const s=e.target.closest('[data-spine]');
+  if(s){const id=s.dataset.spine;if(chosen().id===id){fresh=true;location.hash='#book/'+id;return} // 꺼낸 책을 한 번 더 누르면 펼친다
+    sel=id;$('out').innerHTML=outView();document.querySelectorAll('[data-spine]').forEach(x=>x.setAttribute('aria-pressed',x===s))}
+  if(e.target.closest('#seek')){$('search').scrollIntoView({block:'center'});$('search').focus({preventScroll:true})}
   if(e.target.closest('[data-jump]')){$('lines').scrollIntoView();$('lines').focus({preventScroll:true})}
   const o=e.target.closest('[data-open]');
   if(o){const y=scrollY;opened.add(o.dataset.open);$('lines').innerHTML=linesOf(o.dataset.open);scrollTo(0,y);$('lines').focus({preventScroll:true})}
