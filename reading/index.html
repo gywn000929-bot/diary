@@ -14,11 +14,16 @@
   /* 다이어리·명언 위젯과 같은 색: 연분홍 바탕, 자두색 글씨, 흰 자리, 고른 것만 장미색 */
   @font-face{font-family:NSR;src:url(fonts/NanumSquareRoundR.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:NSR;src:url(fonts/NanumSquareRoundEB.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:GowunBatang;src:url(fonts/GowunBatang.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:GowunDodum;src:url(fonts/GowunDodum.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:NanumMyeongjo;src:url(fonts/NanumMyeongjo.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:NanumPen;src:url(fonts/NanumPen.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:SongMyung;src:url(fonts/SongMyung.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(fonts/Pretendard-Light.subset.woff2) format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(fonts/Pretendard-Regular.subset.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(fonts/Pretendard-Bold.subset.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:RIDIBatang;src:url(fonts/RIDIBatang.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:GowunBatang;src:url(fonts/GowunBatang.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:NanumPen;src:url(fonts/NanumPen.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  /* 맑은 고딕은 파일을 올릴 수 없는 글꼴이라 기기에 깔린 것을 쓴다 */
+  @font-face{font-family:Malgun;src:local("Malgun Gothic Semilight"),local("MalgunGothic-Semilight"),local("Malgun Gothic"),local("MalgunGothic");font-weight:300}
+  @font-face{font-family:Malgun;src:local("Malgun Gothic"),local("MalgunGothic");font-weight:400}
+  @font-face{font-family:Malgun;src:local("Malgun Gothic Bold"),local("MalgunGothicBold"),local("MalgunGothic-Bold");font-weight:700}
   :root{--ground:#fde8ef;--well:#fff;--ink:#3a2430;--gray:#755f6a;--rose:#b8325c;--line:#f8d3df}
   *{box-sizing:border-box;min-width:0}
   html{color-scheme:light;-webkit-text-size-adjust:100%;background:var(--ground)}
@@ -205,8 +210,8 @@
 <div id="mk-tabs" role="group" aria-label="꾸미기"></div>
 <div class="mk-in">
 <div data-pane="추천"><div class="tpl" id="mk-set"></div></div>
-<div data-pane="서식"><h3>모양</h3><div class="pills" id="mk-ratio"></div><h3>서식</h3><div class="tpl" id="mk-tpl"></div></div>
-<div data-pane="글씨"><h3>서체</h3><div class="fonts" id="mk-font"></div><h3>크기</h3><div class="pills" id="mk-size"></div><h3>정렬</h3><div class="pills" id="mk-align"></div>
+<div data-pane="서식"><h3>모양</h3><div class="pills" id="mk-ratio"></div><h3>깔끔한 서식</h3><div class="tpl" id="mk-tpl"></div><h3>그림과 종이</h3><div class="tpl" id="mk-drawn"></div></div>
+<div data-pane="글씨"><h3>서체</h3><div class="fonts" id="mk-font"></div><p class="hint" id="mk-mg">이 기기에는 맑은 고딕이 없어서 프리텐다드로 그려요. 윈도우 컴퓨터에서 열면 맑은 고딕으로 나와요.</p><h3>굵기</h3><div class="pills" id="mk-weight"></div><h3>크기</h3><div class="pills" id="mk-size"></div><h3>정렬</h3><div class="pills" id="mk-align"></div>
 <label class="src"><input type="checkbox" id="mk-src">출처도 넣기</label></div>
 <div data-pane="배경"><h3>배경색</h3><div class="sw" id="mk-bg"></div><h3>무늬</h3><div class="pills" id="mk-pat"></div><p class="hint" id="mk-bw">네모닉으로 뽑는 흑백 그림에는 무늬가 들어가지 않아요.</p></div>
 <div data-pane="문장">
@@ -347,13 +352,14 @@ function fromHash(){
 }
 // ---------- PNG ----------
 // 아래 숫자는 폭을 1152로 본 단위다. '흑백 인쇄'는 네모닉 메모지(폭 80mm)에 맞추어 1mm가 14.4이고, 글씨를 60(4.2mm)보다 작게 쓰지 않는다
-const PW=1152,CM=144,SM=60,cx=document.createElement('canvas').getContext('2d'),face=(z,f=FT)=>`700 ${z*FONTS[f].k}px ${FONTS[f].css},"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+const PW=1152,CM=144,SM=60,cx=document.createElement('canvas').getContext('2d'),face=(z,f=FT,w=WT)=>`${w} ${z*FONTS[f].k}px ${FONTS[f].css},"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
 // 고를 수 있는 것들. k는 서체마다 다른 글자 크기를 맞추는 값
-const FONTS={round:{name:'둥근 글씨',css:'NSR',k:1},batang:{name:'고운바탕',css:'GowunBatang',k:1},myeongjo:{name:'나눔명조',css:'NanumMyeongjo',k:1},song:{name:'송명',css:'SongMyung',k:1.04},dodum:{name:'고운돋움',css:'GowunDodum',k:1},pen:{name:'손글씨',css:'NanumPen',k:1.34}};
+const FONTS={pretendard:{name:'프리텐다드',css:'Pretendard',k:1,vary:1},ridi:{name:'리디바탕',css:'RIDIBatang',k:1},malgun:{name:'맑은 고딕',css:'Malgun,Pretendard',k:1,vary:1},batang:{name:'고운바탕',css:'GowunBatang',k:1},round:{name:'둥근 글씨',css:'NSR',k:1,vary:1},pen:{name:'손글씨',css:'NanumPen',k:1.34}};
+const WEIGHTS={t:['가늘게',300],n:['보통',400],b:['굵게',700]};
 const SIZES={s:['작게',.78],m:['보통',1],l:['크게',1.3],x:['아주 크게',1.7]},RATIO={auto:['길이 자동',0],sq:['정사각형',1],post:['세로 4:5',1.25],story:['휴대폰 9:16',16/9]},ALIGN={left:'왼쪽',center:'가운데'},PATS={none:'없음',dot:'점',grid:'모눈',line:'줄',grain:'종이결'};
 // 배경: 이름, 위쪽 색, 아래쪽 색, 글자색, 꾸밈색
-const BGS={print:['흑백 인쇄','#ffffff','#ffffff','#000000','#000000'],white:['흰색','#ffffff','#ffffff','#2b2530','#c8506f'],cream:['크림','#f8f1e1','#f8f1e1','#3d2f25','#b5683f'],pink:['연분홍','#fde8ef','#fde8ef','#3a2430','#b8325c'],lilac:['라일락','#e6e0f3','#e6e0f3','#342c4d','#7a5bb0'],sky:['하늘','#dbe8f2','#dbe8f2','#22344a','#3f739f'],sage:['세이지','#dce5d8','#dce5d8','#2a3a2e','#5b7f58'],rose:['장미','#a93458','#a93458','#fff3f6','#ffc2d0'],plum:['자두','#3f2434','#3f2434','#fbe9ef','#e99ab4'],forest:['숲','#21463f','#21463f','#eef4ec','#d9c07a'],navy:['밤하늘','#1b2745','#1b2745','#eef1fa','#f0d48a'],ink:['먹','#232226','#232226','#f4f1ec','#d8b98a'],dawn:['새벽','#c9cdee','#fbdcd6','#33294a','#a8527e'],dusk:['노을','#f6b38e','#e27d8f','#40192c','#fff0dc'],night:['깊은 밤','#141b36','#4b3d6e','#f4effc','#f0d48a']};
-let FT='round',C; // 지금 그리는 그림의 서체와 색
+const BGS={print:['흑백 인쇄','#ffffff','#ffffff','#000000','#000000'],white:['흰색','#ffffff','#ffffff','#2b2530','#c8506f'],cream:['크림','#f8f1e1','#f8f1e1','#3d2f25','#b5683f'],stone:['돌','#e5e1da','#e5e1da','#2c2a28','#8d6b52'],pink:['연분홍','#fde8ef','#fde8ef','#3a2430','#b8325c'],lilac:['라일락','#e6e0f3','#e6e0f3','#342c4d','#7a5bb0'],sky:['하늘','#dbe8f2','#dbe8f2','#22344a','#3f739f'],sage:['세이지','#dce5d8','#dce5d8','#2a3a2e','#5b7f58'],rose:['장미','#a93458','#a93458','#fff3f6','#ffc2d0'],plum:['자두','#3f2434','#3f2434','#fbe9ef','#e99ab4'],forest:['숲','#21463f','#21463f','#eef4ec','#d9c07a'],wine:['버건디','#4a1420','#4a1420','#f8ebe4','#e0a58c'],mocha:['모카','#55443a','#55443a','#f6eee4','#dcb58e'],navy:['밤하늘','#1b2745','#1b2745','#eef1fa','#f0d48a'],ink:['먹','#232226','#232226','#f4f1ec','#d8b98a'],dawn:['새벽','#c9cdee','#fbdcd6','#33294a','#a8527e'],dusk:['노을','#f6b38e','#e27d8f','#40192c','#fff0dc'],night:['깊은 밤','#141b36','#4b3d6e','#f4effc','#f0d48a']};
+let FT='round',WT=400,C; // 지금 그리는 그림의 서체와 색
 const lum=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
 function colors(o,qs){
   const [,a,b,ink,ac]=o.bg==='book'||o.bg==='own'?(x=>{const d=lum(x)<.18;return ['',x,x,d?'#ffffff':'#2b2026',d?'#ffe2b8':'#7c2846']})(o.bg==='own'?o.own:bk(qs[0].book||'etc').tone||'#ffffff'):BGS[o.bg];
@@ -376,7 +382,20 @@ function credit(q){const w=inBook(q);if(!q.book&&/^명언$|출처를 모르는|�
   return q.book&&!own(q)?[`『${bk(q.book).title}』`,w||bk(q.book).author].join(', '):q.source}
 const path=(c,d,x,y,w,fill)=>{c.save();c.translate(x,y);const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(w){c.lineWidth=w*C.lw;c.stroke(p)}c.restore()};
 const star=(c,x,y,r)=>path(c,`M0,${-r}Q${r*.15},${-r*.15} ${r},0Q${r*.15},${r*.15} 0,${r}Q${-r*.15},${r*.15} ${-r},0Q${-r*.15},${-r*.15} 0,${-r}Z`,x,y,0,C.ac);
-const put=(c,t,x,y,z,al='left')=>{c.font=face(z);c.textAlign=al;c.fillText(t,x,y)};
+const put=(c,t,x,y,z,al='left',w=WT)=>{c.font=face(z,FT,w);c.textAlign=al;c.fillText(t,x,y)};
+// 작은 글: 자리보다 길면 말줄임표로 줄인다
+const small=(c,t,x,y,z,al='left',max=900,a=.85,w=400)=>{if(!t)return;if(C.mono){z=Math.max(z,44);a=1;w=700}c.font=face(z,FT,w);if(c.measureText(t).width>max){while(t.length>1&&c.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…'}c.globalAlpha=a;put(c,t,x,y,z,al,w);c.globalAlpha=1};
+const bar=(c,x,y,w,t=2)=>{c.globalAlpha=C.mono||t>2?1:.45;c.fillRect(x,y,w,C.mono?Math.max(t,5):t);c.globalAlpha=1};
+// 흑백으로 뽑을 때는 그림의 밝기를 점의 촘촘함으로 바꾼다
+function halftone(c,x,y,w,h){const m=c.getTransform(),X=Math.round(x*m.a),Y=Math.round(y*m.a),W=Math.round(w*m.a),H=Math.round(h*m.a),im=c.getImageData(X,Y,W,H),d=im.data,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],n=Math.max(1,Math.round(m.a*2.5));
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4,v=.3*d[p]+.59*d[p+1]+.11*d[p+2];d[p]=d[p+1]=d[p+2]=v>(B[(j/n&3)*4+(i/n&3)]+.5)*15.9?255:0}
+  c.putImageData(im,X,Y)}
+// 책 표지 그림에서 제목 자리를 뺀 아래쪽을 잘라 넣는다
+function crop(c,qs,x,y,w,h){const b=bk(qs[0].book||'etc'),im=ART[b.id],k=Math.max(w/300,h/330),W=300*k,H=402*k;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=b.tone||'#fff';c.fillRect(x,y,w,h);
+  if(im)try{c.drawImage(im,x+(w-W)/2,y+Math.max(h-H,Math.min(0,h/2-H*.63)),W,H)}catch(e){}c.restore();if(C.mono)halftone(c,x,y,w,h)}
+// 한 장의 출처. 출처가 하나로 모이지 않으면 null이고, 문장마다 따로 적는다
+function whole(qs){const from=qs.map(credit),same=qs.every(q=>q.book&&q.book===qs[0].book&&!own(q));return {from,same,all:from.every(f=>f===from[0])?from[0]:same?`『${bk(qs[0].book).title}』, ${bk(qs[0].book).author}`:null}}
+function meta(qs,o){const{same,all}=whole(qs),b=bk(qs[0].book||'etc');if(!o.src||!all)return {t:'',a:'',w:''};if(!same)return {t:all,a:'',w:''};const w=qs.map(inBook);return {t:b.title,a:b.author,w:w.every(x=>x===w[0])?w[0]:''}}
 // 템플릿: 글 위아래로 비워 둘 높이, 글의 왼쪽과 폭, 그리고 그림
 const TPL=[
 {name:'기본',top:150,end:86,x:86,w:980,art(c){c.fillRect(86,86,130,12)}},
@@ -408,22 +427,37 @@ const TPL=[
   path(c,`M60,${H-270}H760`,0,0,7);put(c,'적어둔 날',130,H-208,SM);put(c,`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}`,130,H-128,SM);
   c.save();c.translate(916,H-206);c.rotate(-.2);c.lineWidth=9*C.lw;c.beginPath();c.arc(0,0,104,0,7);c.stroke();c.lineWidth=6*C.lw;c.beginPath();c.arc(0,0,86,0,7);c.stroke();put(c,'읽음',0,2,70,'center');c.restore()}},
 {name:'원고지',top:90,end:80,x:96,w:960,grid:1},
-{name:'여백',top:210,end:210,x:170,w:812,art(){}},
-{name:'큰 따옴표',top:360,end:170,x:140,w:872,art(c,H,qs,s){for(const x of[140,300])path(c,'M0,130C0,40 44,-22 112,-50L128,-22C88,0 70,28 70,58H124V150H0Z',x,150+s,0,C.ac)}},
+{name:'여백',top:210,end:210,x:150,w:852,sz:.84,lh:2,art(){}},
+{name:'따옴표',top:330,end:170,x:150,w:852,sz:.95,art(c,H,qs,s){c.save();c.translate(150,s+190);c.scale(.5,.5);for(const x of[0,150])path(c,'M0,130C0,40 44,-22 112,-50L128,-22C88,0 70,28 70,58H124V150H0Z',x,0,0,C.ac);c.restore()}},
 {name:'액자',top:230,end:230,x:190,w:772,mid:1,art(c,H){path(c,`M56,56H1096V${H-56}H56Z`,0,0,5);path(c,`M130,82H1022A48,48 0 0 0 1070,130V${H-130}A48,48 0 0 0 1022,${H-82}H130A48,48 0 0 0 82,${H-130}V130A48,48 0 0 0 130,82Z`,0,0,8);star(c,576,150,20);star(c,576,H-150,20)}},
 {name:'책 표지',top:640,end:130,x:150,w:852,mid:1,art(c,H,qs,s){const b=bk(qs[0].book||'etc'),x=411,y=130+s;
   c.save();if(!C.mono){c.shadowColor='#0005';c.shadowBlur=46;c.shadowOffsetY=18}c.fillStyle=b.tone||'#fff';c.beginPath();c.roundRect(x,y,330,442,14);c.fill();c.restore();
-  c.save();c.beginPath();c.roundRect(x,y,330,442,14);c.clip();const im=ART[b.id];if(im&&im.naturalWidth!==undefined)try{c.drawImage(im,x,y,330,442)}catch(e){}
+  c.save();c.beginPath();c.roundRect(x,y,330,442,14);c.clip();const im=ART[b.id];if(im)try{c.drawImage(im,x,y,330,442)}catch(e){}if(C.mono)halftone(c,x,y+150,330,292);
   c.fillStyle=b.tone?b.ink||'#fff':'#3a2430';const z=b.title.length>7?30:38;cut(b.title,z,b.title.length>7?222:270).forEach((l,i)=>put(c,l,x+28,y+44+i*z*1.25,z));c.restore();
   if(C.mono||lum(b.tone||'#ffffff').toFixed(2)===lum(C.a).toFixed(2)){c.lineWidth=5;c.globalAlpha=C.mono?1:.35;c.beginPath();c.roundRect(x,y,330,442,14);c.stroke();c.globalAlpha=1}}},
 {name:'형광펜',top:190,end:180,x:140,w:872,hl:1,art(){}},
 {name:'편지지',top:230,end:170,x:180,w:850,rule:1,art(c,H){c.globalAlpha=C.mono?1:.55;path(c,`M130,0V${H}`,0,0,0);c.strokeStyle=C.ac;path(c,`M130,0V${H}`,0,0,6);c.strokeStyle=C.ink;c.globalAlpha=1}},
-{name:'세로쓰기',top:170,end:170,x:150,w:852,vert:1,art(){}}];
+{name:'세로쓰기',top:170,end:170,x:150,w:852,vert:1,art(){}},
+// 잡지나 책의 한 쪽처럼. foot이 있으면 제목과 지은이를 art가 직접 놓는다
+{name:'잡지 한 쪽',top:250,end:210,x:86,w:980,sz:1.12,lh:1.62,pos:'top',foot:1,min:1300,art(c,H,qs,s,m){bar(c,86,96,980,5);small(c,m.t,86,142,30,'left',620);small(c,m.a,1066,142,30,'right',340);bar(c,86,H-120,980);small(c,m.w,86,H-76,26,'left',980,.65)}},
+{name:'아래 정렬',top:170,end:250,x:86,w:900,sz:.95,lh:1.75,pos:'bottom',foot:1,min:1300,art(c,H,qs,s,m){bar(c,86,H-176,980);small(c,m.t,86,H-122,30,'left',600);small(c,m.a,1066,H-122,30,'right',360);small(c,m.w,86,H-78,26,'left',980,.65)}},
+{name:'책 속 한 쪽',top:260,end:210,x:176,w:800,sz:.78,lh:2.05,just:1,foot:1,min:1400,art(c,H,qs,s,m){const g=c.createLinearGradient(0,0,150,0);g.addColorStop(0,'#0000002e');g.addColorStop(.35,'#00000012');g.addColorStop(1,'#00000000');if(!C.mono){c.fillStyle=g;c.fillRect(0,0,150,H);c.fillStyle=C.ink}
+  small(c,m.t,576,128,27,'center',700,.75);if(m.a||m.w)small(c,m.w||m.a,576,H-112,25,'center',700,.6)}},
+{name:'두 단',top:84,end:130,x:440,w:620,sz:.8,lh:1.95,pos:'top',foot:1,min:1300,art(c,H,qs,s,m){bar(c,86,86,980,3);let y=134;for(const l of cut(m.t,34,290)){if(l)put(c,l,86,y,34,'left',700);y+=46}small(c,m.a,86,y+8,26,'left',290,.75);small(c,m.w,86,H-96,24,'left',290,.6);bar(c,86,H-60,980)}},
+{name:'표지 그림',x:86,w:980,sz:.9,lh:1.75,pos:'top',foot:1,box:f=>({top:(f?f*.46:600)+84,end:140,min:0}),art(c,H,qs,s,m,T){crop(c,qs,0,0,PW,T.top-84);small(c,m.t,86,H-84,28,'left',560);small(c,m.a,1066,H-84,28,'right',380,.7)}},
+{name:'장면',x:130,w:892,sz:.74,lh:1.75,pos:'top',mid:1,foot:1,box:f=>{const b=f?Math.min(600,f*.42):600,y=f?(f-b)*.3:150;return {band:b,y,top:y+b+70,end:130}},art(c,H,qs,s,m,T){crop(c,qs,0,T.y,PW,T.band);small(c,[m.t,m.a].filter(Boolean).join('  ·  '),576,H-76,24,'center',900,.6)}},
+{name:'반반',top:130,end:210,x:500,w:572,sz:.78,lh:1.9,foot:1,min:1440,art(c,H,qs,s,m){crop(c,qs,0,0,420,H);bar(c,500,H-164,566);small(c,m.t,500,H-118,28,'left',566);small(c,m.a,500,H-78,24,'left',566,.65)}},
+{name:'포스터',top:110,end:190,x:80,w:992,sz:2.3,lh:1.3,pos:'top',foot:1,fill:1,min:1440,art(c,H,qs,s,m){bar(c,80,H-136,992,6);small(c,m.t,80,H-86,30,'left',600,1,700);small(c,m.a,1072,H-86,30,'right',370)}},
+{name:'전시 라벨',top:430,end:250,x:220,w:712,sz:.68,lh:1.9,foot:1,min:1200,art(c,H,qs,s,m,T,L){const y=s+180,b=L.y+s+90;c.save();if(!C.mono){c.shadowColor='#0000002e';c.shadowBlur=60;c.shadowOffsetY=22}c.fillStyle=C.mono?'#fff':'#fcfbf8';c.fillRect(140,y,872,b-y);c.restore();
+  if(C.mono){c.lineWidth=5;c.strokeRect(140,y,872,b-y)}else C.ink='#282522';c.fillStyle=c.strokeStyle=C.ink;
+  small(c,m.t,220,y+92,38,'left',712,1,700);small(c,[m.a,m.w].filter(Boolean).join(', '),220,y+144,26,'left',712,.7);if(m.t)bar(c,220,y+196,64,4)}}];
 // 창에 보여 주는 순서
-const SHOW=['여백','큰 따옴표','액자','책 표지','형광펜','편지지','세로쓰기','창가의 달','들꽃','펼친 책','책 위 고양이','대출카드','원고지','기본'];
+const CLEAN=['잡지 한 쪽','아래 정렬','책 속 한 쪽','표지 그림','장면','반반','두 단','포스터','전시 라벨','세로쓰기','여백','따옴표'],DRAWN=['책 표지','형광펜','편지지','액자','창가의 달','들꽃','펼친 책','책 위 고양이','대출카드','원고지','기본'],SHOW=[...CLEAN,...DRAWN];
 // 한 번에 바꾸는 추천 조합
-const SETS=[['새벽 산책',{t:'여백',f:'batang',z:'m',al:'left',r:'post',bg:'dawn',pt:'grain'}],['달이 뜬 밤',{t:'창가의 달',f:'myeongjo',z:'m',al:'center',r:'story',bg:'night',pt:'none'}],['손편지',{t:'편지지',f:'pen',z:'m',al:'left',r:'post',bg:'cream',pt:'grain'}],['세로로 쓴 시',{t:'세로쓰기',f:'song',z:'m',al:'left',r:'post',bg:'white',pt:'none'}],
-['책과 함께',{t:'책 표지',f:'batang',z:'s',al:'center',r:'post',bg:'cream',pt:'none'}],['밑줄 그은 곳',{t:'형광펜',f:'myeongjo',z:'m',al:'left',r:'sq',bg:'white',pt:'grid'}],['들꽃 카드',{t:'들꽃',f:'dodum',z:'m',al:'left',r:'post',bg:'pink',pt:'none'}],['네모닉 인쇄',{t:'기본',f:'round',z:'m',al:'left',r:'auto',bg:'print',pt:'none'}]];
+const look=(t,f,w,r,bg,pt='none',z='m')=>({t,f,w,z,al:TPL.find(x=>x.name===t).mid?'center':'left',r,bg,pt});
+const SETS=[['조용한 밤',look('아래 정렬','ridi','n','post','ink')],['잡지 한 쪽',look('잡지 한 쪽','pretendard','n','post','stone')],['책 속 한 쪽',look('책 속 한 쪽','ridi','n','post','cream','grain')],['표지 그림',look('표지 그림','pretendard','n','post','white')],
+['영화 장면',look('장면','ridi','n','post','ink')],['반반',look('반반','ridi','n','post','stone')],['포스터',look('포스터','pretendard','b','post','wine')],['전시 라벨',look('전시 라벨','pretendard','n','post','stone')],
+['두 단',look('두 단','pretendard','t','post','white')],['세로로 쓴 시',look('세로쓰기','ridi','n','post','cream')],['새벽 배경화면',look('여백','ridi','n','story','dawn','grain')],['네모닉 인쇄',look('기본','pretendard','b','auto','print')]];
 // 원고지 칸에 한 글자씩. 문장 사이는 한 줄 비운다
 function cells(list,n){const R=[];list.forEach((t,i)=>{if(i)R.push([]);let r=[];R.push(r);for(const ch of t){if(r.length>=n){if(/[.,?!”’」』)]/.test(ch)){r[n-1]+=ch;continue}r=[];R.push(r)}if(/\s/.test(ch)&&!r.length)continue;r.push(ch)}});return R}
 // 바탕의 무늬
@@ -438,16 +472,16 @@ function pattern(c,H,p){
 }
 // 글을 줄로 나누어 자리를 정한다. s는 글씨 배율
 function lay(qs,o,s,T){
-  const ops=[],from=qs.map(credit),sameBook=qs.every(q=>q.book&&q.book===qs[0].book&&!own(q)),mono=C.mono;
-  const all=from.every(f=>f===from[0])?from[0]:sameBook?`『${bk(qs[0].book).title}』, ${bk(qs[0].book).author}`:null; // 출처가 같으면 끝에 한 번만
-  const long=qs.length>3||qs.some(q=>q.text.length>90),z=mono?Math.max(SM,(long?75:86)*s):(long?56:66)*s,sm=mono?SM:Math.max(z*.6,26),lh=mono?1.64:1.8;let y=T.top;
+  const ops=[],{from,same:sameBook,all}=whole(qs),mono=C.mono;
+  const long=qs.length>3||qs.some(q=>q.text.length>90),z=mono?Math.max(SM,(long?75:86)*s*(T.fill?1.4:1)):(long&&!T.fill?58:66)*s*(T.sz||1),sm=mono?SM:Math.max(z*.6,26),lh=T.lh||(mono?1.64:1.8);let y=T.top;
   const tail=f=>{if(!o.src||!f)return;y+=z*.45;for(const l of even(f,sm,T.w)){ops.push({t:l,y:y+sm*.77,z:sm,soft:1});y+=sm*1.53}};
   const once=()=>o.src?all??[...new Set(from.filter(Boolean))].join(', '):'';
   if(T.grid){const n=Math.max(6,Math.round(10/s)),cell=T.w/n,gap=cell*.24,R=cells(qs.map(q=>q.text),n);y+=(R.length+1)*(cell+gap)-gap;tail(once());return {ops,y,R,cell,gap,n,z}}
   qs.forEach((q,i)=>{if(i){ops.push({y:y+z*.77});y+=z*1.53}
-    for(const p of q.text.split('\n'))for(const l of even(p.trim(),z,T.w)){ops.push({t:l,y:y+z*lh/2,z,main:1});y+=z*lh}
+    for(const p of q.text.split('\n')){const ls=(T.just||T.fill?cut:even)(p.trim(),z,T.w);const gap=l=>{const n=l.split(' ').length-1;return n?(T.w-wide(l.replace(/ /g,''),z))/n:1e4},just=T.just&&ls.slice(0,-1).every(l=>gap(l)<z*.72); // 한 줄이라도 많이 벌어지면 문단 전체를 왼쪽에 맞춘다
+      ls.forEach((l,n)=>{ops.push({t:l,y:y+z*lh/2,z,main:1,just:just&&n<ls.length-1});y+=z*lh})}
     if(all===null)tail(from[i])});
-  if(all!==null&&!(T.card&&sameBook&&qs.length>1))tail(all);
+  if(all!==null&&!T.foot&&!(T.card&&sameBook&&qs.length>1))tail(all);
   return {ops,y,z,lh};
 }
 // 세로로 쓸 때 글자마다 차지하는 높이
@@ -474,17 +508,17 @@ function drawV(c,L,T){
 }
 // 문장들을 고른 모양대로 그린다. o는 고른 것(mk), wpx는 그림의 폭. 모양이 정해져 있으면 다 들어갈 때까지 글씨를 줄인다
 function sheet(qs,o,wpx){
-  const T=TPL.find(t=>t.name===o.t),fix=Math.round(PW*RATIO[o.r][1]),min=.42;FT=o.f;C=colors(o,qs);
+  const fix=Math.round(PW*RATIO[o.r][1]),base=TPL.find(t=>t.name===o.t),T={...base,...base.box?.(fix)},min=T.fill ? .3 : .42;FT=o.f;WT=WEIGHTS[o.w][1];C=colors(o,qs);
   let s=SIZES[o.z][1],H,L,over=false;
   if(T.vert){H=fix||1000;for(;;){L=layV(qs,o,s,T,H);if(L.wide<=T.w)break;if(!fix){H+=120;if(H>12000){over=true;break}}else if(s<=min){over=true;break}else s*=.94}}
-  else{for(;;){L=lay(qs,o,s,T);if(!fix||L.y+T.end<=fix)break;if(s<=min){over=true;break}s*=.94}
+  else{for(;;){L=lay(qs,o,s,T);if(!fix||L.y+T.end<=fix)break;if(s<=min){over=true;break}s*=.95}
     H=fix||Math.ceil(Math.max(T.min||0,L.y+T.end))}
   const k=Math.min(wpx/PW,13000/H),cv=document.createElement('canvas');cv.width=Math.round(PW*k);cv.height=Math.round(H*k);
-  const c=cv.getContext('2d'),shift=T.vert||over?0:(H-L.y-T.end)/2;c.scale(k,k);
+  const c=cv.getContext('2d'),shift=T.vert||over||T.pos==='top'?0:(H-L.y-T.end)/(T.pos==='bottom'?1:2);c.scale(k,k);
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,C.a);g.addColorStop(1,C.b);c.fillStyle=g;c.fillRect(0,0,PW,H+2); // 높이를 반올림해도 맨 아랫줄까지 꽉 차게
   c.fillStyle=c.strokeStyle=C.ink;c.lineCap=c.lineJoin='round';c.textBaseline='middle';
   if(!C.mono)pattern(c,H,o.pt);
-  T.art?.(c,H,qs,shift);
+  T.art?.(c,H,qs,shift,meta(qs,o),T,L);
   c.fillStyle=c.strokeStyle=C.ink;
   if(T.vert)drawV(c,L,T);
   else{
@@ -492,10 +526,13 @@ function sheet(qs,o,wpx){
       (R[i]||[]).forEach((ch,j)=>{const dot=/^[.,]$/.test(ch);put(c,ch,T.x+cell*(j+(dot?.16:.5)),Y+cell*.53,cell*(ch.length>1?.52:.69),dot?'left':'center')})}}
     const mid=o.al==='center'&&!T.grid,X=mid?T.x+T.w/2:T.x;
     if(T.rule){const p=L.z*L.lh;c.globalAlpha=C.mono?1:.28;c.lineWidth=C.mono?4:3;c.beginPath();for(let y=(T.top+shift)%p;y<H-40;y+=p)if(y>90){c.moveTo(60,y);c.lineTo(1092,y)}c.stroke();c.globalAlpha=1}
-    for(const{t,y,z,soft,main}of L.ops){const Y=y+shift;
+    for(const op of L.ops){const{t,y,z,soft,main}=op,Y=y+shift;
       if(!t){mid||T.card?star(c,X+(mid?0:18),Y,20):c.fillRect(X,Y-4,58,C.mono?8:4);continue}
       if(T.hl&&main){const w=wide(t,z),x=mid?X-w/2:X;c.fillStyle=C.ac;if(C.mono)c.fillRect(x,Y+z*.55,w,7);else{c.globalAlpha=.3;c.fillRect(x-10,Y-z*.08,w+20,z*.62);c.globalAlpha=1}c.fillStyle=C.ink}
-      c.globalAlpha=soft&&!C.mono?.68:1;put(c,t,X,Y,z,mid?'center':'left');c.globalAlpha=1}
+      c.globalAlpha=soft&&!C.mono?.68:1;const ws=o.al!=='center'&&op.just?t.split(' '):[];
+      const room=ws.length>1?(T.w-ws.reduce((a,x)=>a+wide(x,z),0))/(ws.length-1):0;
+      if(room){let x=T.x;for(const v of ws){put(c,v,x,Y,z);x+=wide(v,z)+room}} // 양쪽 끝을 맞춘다
+      else put(c,t,X,Y,z,mid?'center':'left');c.globalAlpha=1}
   }
   cv.cm=(H/CM).toFixed(1);cv.over=over||(C.mono&&cv.cm>81); // 81cm보다 길면 휴대폰 브라우저가 제 폭으로 그리지 못한다
   return cv;
@@ -503,7 +540,7 @@ function sheet(qs,o,wpx){
 // 서체와 표지 그림이 준비될 때까지 기다린다
 const ART={};
 const artOf=b=>!b.cover||ART[b.id]?ART[b.id]?.ready:(()=>{const im=ART[b.id]=new Image();im.src=b.cover;return im.ready=im.decode().catch(()=>{delete ART[b.id]})})();
-const ready=(qs,fs,ms)=>Promise.race([Promise.all([...fs.map(f=>document.fonts.load(face(SM,f),qs.map(q=>q.text+q.source).join('')+'도서대출카드').catch(()=>{})),...qs.map(q=>artOf(bk(q.book||'etc')))]),new Promise(r=>setTimeout(r,ms))]);
+const ready=(qs,fs,ms)=>Promise.race([Promise.all([...fs.flatMap(f=>(FONTS[f].vary?[300,400,700]:[400]).map(w=>document.fonts.load(face(SM,f,w),qs.map(q=>q.text+q.source).join('')+'도서대출카드').catch(()=>{}))),...qs.map(q=>artOf(bk(q.book||'etc')))]),new Promise(r=>setTimeout(r,ms))]);
 // 휴대폰에서는 공유 창(이미지 저장, 네모닉 앱)을 열고, 컴퓨터에서는 바로 내려받는다
 async function savePng(qs){
   await ready(qs,[mk.f],15000);
@@ -518,8 +555,8 @@ async function savePng(qs){
 }
 // ---------- PNG 만들기 창 ----------
 // 고른 문장은 글자 그대로 기억한다. notes.json의 순서가 바뀌어도 괜찮다
-const mk={...SETS[0][1],src:true,own:'#f3c6b5',pick:[],id:''};
-try{const s=JSON.parse(localStorage.getItem('reading-png'))||{},ok={t:SHOW.includes(s.t),f:s.f in FONTS,z:s.z in SIZES,al:s.al in ALIGN,r:s.r in RATIO,bg:s.bg in BGS||['book','own'].includes(s.bg),pt:s.pt in PATS,own:/^#[0-9a-f]{6}$/i.test(s.own),src:typeof s.src==='boolean',pick:Array.isArray(s.pick),id:typeof s.id==='string'};
+const mk={v:2,...SETS[0][1],src:true,own:'#f3c6b5',pick:[],id:''};
+try{const s=JSON.parse(localStorage.getItem('reading-png'))||{},ok=s.v!==2?{pick:Array.isArray(s.pick),id:typeof s.id==='string'}:{t:SHOW.includes(s.t),f:s.f in FONTS,w:s.w in WEIGHTS,z:s.z in SIZES,al:s.al in ALIGN,r:s.r in RATIO,bg:s.bg in BGS||['book','own'].includes(s.bg),pt:s.pt in PATS,own:/^#[0-9a-f]{6}$/i.test(s.own),src:typeof s.src==='boolean',pick:Array.isArray(s.pick),id:typeof s.id==='string'};
   for(const k in ok)if(ok[k])mk[k]=s[k]}catch(e){}
 const picked=()=>mk.pick.map(t=>D.quotes.find(q=>q.text===t)).filter(Boolean);
 function mkBook(){ // 책 목록과 문장 체크 목록
@@ -527,6 +564,7 @@ function mkBook(){ // 책 목록과 문장 체크 목록
   $('mk-book').innerHTML=bs.map(b=>{const x=of(b.id),n=x.filter(q=>mk.pick.includes(q.text)).length;return `<option value="${esc(b.id)}"${b.id===mk.id?' selected':''}>${esc(b.title)} (${n?`${x.length}개 중 ${n}개 고름`:`${x.length}개`})</option>`}).join('');
   $('mk-list').innerHTML=of(mk.id).map(q=>`<label class="tick"><input type="checkbox" value="${esc(q.text)}"${mk.pick.includes(q.text)?' checked':''}><span>${esc(q.text)}</span></label>`).join('');
 }
+let hasMalgun=false;new FontFace('MalgunTest','local("Malgun Gothic"),local("MalgunGothic")').load().then(()=>{hasMalgun=true},()=>{});
 let mkRun=0,pane='추천',from=null;
 const on=(k,v)=>` data-set="${k}" data-v="${v}" aria-pressed="${mk[k]===v}"`;
 const pills=(k,x)=>Object.entries(x).map(([v,n])=>`<button type="button"${on(k,v)}>${Array.isArray(n)?n[0]:n}</button>`).join('');
@@ -536,8 +574,8 @@ function mkPanel(){ // 지금 탭의 고르는 것들
   document.querySelectorAll('[data-pane]').forEach(x=>x.hidden=x.dataset.pane!==pane);
   const thumbs=(id,list)=>{$(id).children.length||($(id).innerHTML=list.map(([n,a])=>`<button type="button" ${a}><img alt="">${n}</button>`).join(''))};
   if(pane==='추천')thumbs('mk-set',SETS.map(([n],i)=>[n,`data-look="${i}"`]));
-  if(pane==='서식'){thumbs('mk-tpl',SHOW.map(n=>[n,`data-set="t" data-v="${n}"`]));$('mk-ratio').innerHTML=pills('r',RATIO)}
-  if(pane==='글씨'){$('mk-font').innerHTML=Object.entries(FONTS).map(([v,f])=>`<button type="button"${on('f',v)} style="font-family:${f.css};font-size:${Math.round(18*f.k)}px">${f.name}</button>`).join('');$('mk-size').innerHTML=pills('z',SIZES);$('mk-align').innerHTML=pills('al',ALIGN);
+  if(pane==='서식'){for(const[id,x]of[['mk-tpl',CLEAN],['mk-drawn',DRAWN]])thumbs(id,x.map(n=>[n,`data-set="t" data-v="${n}"`]));$('mk-ratio').innerHTML=pills('r',RATIO)}
+  if(pane==='글씨'){$('mk-font').innerHTML=Object.entries(FONTS).map(([v,f])=>`<button type="button"${on('f',v)} style="font-family:${f.css};font-size:${Math.round(18*f.k)}px">${f.name}</button>`).join('');$('mk-weight').innerHTML=pills('w',WEIGHTS);[...$('mk-weight').children].forEach(b=>b.disabled=!FONTS[mk.f].vary);$('mk-mg').hidden=mk.f!=='malgun'||hasMalgun;$('mk-size').innerHTML=pills('z',SIZES);$('mk-align').innerHTML=pills('al',ALIGN);
     const lock=['원고지','세로쓰기'].includes(mk.t);[...$('mk-align').children].forEach(b=>b.disabled=lock)}
   if(pane==='배경'){const b=bk((picked()[0]||{}).book||'etc'),dot=(v,n,x,y)=>`<button type="button"${on('bg',v)}><i style="background:linear-gradient(${x},${y})"></i>${n}</button>`;
     if(!$('mk-own')||document.activeElement!==$('mk-own'))$('mk-bg').innerHTML=Object.entries(BGS).map(([v,[n,x,y]])=>v==='print'?dot(v,n,'90deg,#fff 50%','#222 50%'):dot(v,n,x,y)).join('')+dot('book','책 표지색',b.tone||'#fff',b.tone||'#fff')+`<label aria-pressed="${mk.bg==='own'}"><i style="background:${mk.bg==='own'?mk.own:'conic-gradient(#f4b6c2,#f6dfa4,#bfe0c2,#b3cdee,#d5bdea,#f4b6c2)'}"></i>직접 고르기<input type="color" id="mk-own" value="${mk.own}" aria-label="배경색 직접 고르기"></label>`;
@@ -554,9 +592,9 @@ async function mkShow(){ // 미리보기와 지금 탭의 작은 그림들
   else $('shot').innerHTML='<p>문장 탭에서 넣을 문장을 체크해 주세요.</p>';
   $('shot').classList.toggle('roll',mk.r==='auto');
   $('mk-save').disabled=!n||cv.over;$('mk-len').textContent=n&&cv.over?(mk.r==='auto'?'너무 길어요. 문장을 줄여 주세요':'글이 넘쳐요. 모양을 바꾸거나 문장을 줄여 주세요'):n?(mk.bg==='print'?`문장 ${n}개, 길이 ${cv.cm}cm`:`문장 ${n}개, ${RATIO[mk.r][0]}`):'';
-  if(pane==='추천'){await ready(demo,Object.keys(FONTS),6000);if(my!==mkRun)return;
+  if(pane==='추천'){await ready(demo,[...new Set(SETS.map(x=>x[1].f))],6000);if(my!==mkRun)return;
     [...$('mk-set').children].forEach((b,i)=>{const s=SETS[i][1];b.setAttribute('aria-pressed',Object.keys(s).every(k=>mk[k]===s[k]));b.firstChild.src=sheet(demo,{...mk,...s},230).toDataURL()})}
-  if(pane==='서식')[...$('mk-tpl').children].forEach((b,i)=>{const t=SHOW[i];b.setAttribute('aria-pressed',t===mk.t);b.firstChild.src=sheet(demo,{...mk,t,al:t===mk.t?mk.al:alignOf(t)},230).toDataURL()});
+  if(pane==='서식')[...$('mk-tpl').children,...$('mk-drawn').children].forEach((b,i)=>{const t=SHOW[i];b.setAttribute('aria-pressed',t===mk.t);b.firstChild.src=sheet(demo,{...mk,t,al:t===mk.t?mk.al:alignOf(t)},230).toDataURL()});
 }
 const alignOf=t=>TPL.find(x=>x.name===t).mid?'center':'left';
 function making(open,by){
