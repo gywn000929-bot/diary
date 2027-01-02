@@ -356,7 +356,7 @@ const PW=1152,CM=144,SM=60,cx=document.createElement('canvas').getContext('2d'),
 // 고를 수 있는 것들. k는 서체마다 다른 글자 크기를 맞추는 값
 const FONTS={pretendard:{name:'프리텐다드',css:'Pretendard',k:1,vary:1},ridi:{name:'리디바탕',css:'RIDIBatang',k:1},malgun:{name:'맑은 고딕',css:'Malgun,Pretendard',k:1,vary:1},batang:{name:'고운바탕',css:'GowunBatang',k:1},round:{name:'둥근 글씨',css:'NSR',k:1,vary:1},pen:{name:'손글씨',css:'NanumPen',k:1.34}};
 const WEIGHTS={t:['가늘게',300],n:['보통',400],b:['굵게',700]};
-const SIZES={s:['작게',.78],m:['보통',1],l:['크게',1.3],x:['아주 크게',1.7]},RATIO={auto:['길이 자동',0],sq:['정사각형',1],post:['세로 4:5',1.25],story:['휴대폰 9:16',16/9]},ALIGN={left:'왼쪽',center:'가운데'},PATS={none:'없음',dot:'점',grid:'모눈',line:'줄',grain:'종이결'};
+const SIZES={s:['작게',.78],m:['보통',1],l:['크게',1.3],x:['아주 크게',1.7]},RATIO={auto:['길이 자동',0],sq:['정사각형',1],post:['세로 4:5',1.25],story:['휴대폰 9:16',16/9],lock:['아이폰 잠금화면',19.5/9]},ALIGN={left:'왼쪽',center:'가운데'},PATS={none:'없음',dot:'점',grid:'모눈',line:'줄',grain:'종이결'};
 // 배경: 이름, 위쪽 색, 아래쪽 색, 글자색, 꾸밈색
 const BGS={print:['흑백 인쇄','#ffffff','#ffffff','#000000','#000000'],white:['흰색','#ffffff','#ffffff','#2b2530','#c8506f'],cream:['크림','#f8f1e1','#f8f1e1','#3d2f25','#b5683f'],stone:['돌','#e5e1da','#e5e1da','#2c2a28','#8d6b52'],pink:['연분홍','#fde8ef','#fde8ef','#3a2430','#b8325c'],lilac:['라일락','#e6e0f3','#e6e0f3','#342c4d','#7a5bb0'],sky:['하늘','#dbe8f2','#dbe8f2','#22344a','#3f739f'],sage:['세이지','#dce5d8','#dce5d8','#2a3a2e','#5b7f58'],rose:['장미','#a93458','#a93458','#fff3f6','#ffc2d0'],plum:['자두','#3f2434','#3f2434','#fbe9ef','#e99ab4'],forest:['숲','#21463f','#21463f','#eef4ec','#d9c07a'],wine:['버건디','#4a1420','#4a1420','#f8ebe4','#e0a58c'],mocha:['모카','#55443a','#55443a','#f6eee4','#dcb58e'],navy:['밤하늘','#1b2745','#1b2745','#eef1fa','#f0d48a'],ink:['먹','#232226','#232226','#f4f1ec','#d8b98a'],dawn:['새벽','#c9cdee','#fbdcd6','#33294a','#a8527e'],dusk:['노을','#f6b38e','#e27d8f','#40192c','#fff0dc'],night:['깊은 밤','#141b36','#4b3d6e','#f4effc','#f0d48a']};
 let FT='round',WT=400,C; // 지금 그리는 그림의 서체와 색
@@ -387,7 +387,7 @@ const put=(c,t,x,y,z,al='left',w=WT)=>{c.font=face(z,FT,w);c.textAlign=al;c.fill
 const small=(c,t,x,y,z,al='left',max=900,a=.85,w=400)=>{if(!t)return;if(C.mono){z=Math.max(z,44);a=1;w=700}c.font=face(z,FT,w);if(c.measureText(t).width>max){while(t.length>1&&c.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…'}c.globalAlpha=a;put(c,t,x,y,z,al,w);c.globalAlpha=1};
 const bar=(c,x,y,w,t=2)=>{c.globalAlpha=C.mono||t>2?1:.45;c.fillRect(x,y,w,C.mono?Math.max(t,5):t);c.globalAlpha=1};
 // 흑백으로 뽑을 때는 그림의 밝기를 점의 촘촘함으로 바꾼다
-function halftone(c,x,y,w,h){const m=c.getTransform(),X=Math.round(x*m.a),Y=Math.round(y*m.a),W=Math.round(w*m.a),H=Math.round(h*m.a),im=c.getImageData(X,Y,W,H),d=im.data,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],n=Math.max(1,Math.round(m.a*2.5));
+function halftone(c,x,y,w,h){const m=c.getTransform(),X=Math.round(x*m.a),Y=Math.round(y*m.a+m.f),W=Math.round(w*m.a),H=Math.round(h*m.a),im=c.getImageData(X,Y,W,H),d=im.data,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],n=Math.max(1,Math.round(m.a*2.5));
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4,v=.3*d[p]+.59*d[p+1]+.11*d[p+2];d[p]=d[p+1]=d[p+2]=v>(B[(j/n&3)*4+(i/n&3)]+.5)*15.9?255:0}
   c.putImageData(im,X,Y)}
 // 책 표지 그림에서 제목 자리를 뺀 아래쪽을 잘라 넣는다
@@ -441,12 +441,12 @@ const TPL=[
 // 잡지나 책의 한 쪽처럼. foot이 있으면 제목과 지은이를 art가 직접 놓는다
 {name:'잡지 한 쪽',top:250,end:210,x:86,w:980,sz:1.12,lh:1.62,pos:'top',foot:1,min:1300,art(c,H,qs,s,m){bar(c,86,96,980,5);small(c,m.t,86,142,30,'left',620);small(c,m.a,1066,142,30,'right',340);bar(c,86,H-120,980);small(c,m.w,86,H-76,26,'left',980,.65)}},
 {name:'아래 정렬',top:170,end:250,x:86,w:900,sz:.95,lh:1.75,pos:'bottom',foot:1,min:1300,art(c,H,qs,s,m){bar(c,86,H-176,980);small(c,m.t,86,H-122,30,'left',600);small(c,m.a,1066,H-122,30,'right',360);small(c,m.w,86,H-78,26,'left',980,.65)}},
-{name:'책 속 한 쪽',top:260,end:210,x:176,w:800,sz:.78,lh:2.05,just:1,foot:1,min:1400,art(c,H,qs,s,m){const g=c.createLinearGradient(0,0,150,0);g.addColorStop(0,'#0000002e');g.addColorStop(.35,'#00000012');g.addColorStop(1,'#00000000');if(!C.mono){c.fillStyle=g;c.fillRect(0,0,150,H);c.fillStyle=C.ink}
+{name:'책 속 한 쪽',top:260,end:210,x:176,w:800,sz:.78,lh:2.05,just:1,foot:1,min:1400,art(c,H,qs,s,m,T){const g=c.createLinearGradient(0,0,150,0);g.addColorStop(0,'#0000002e');g.addColorStop(.35,'#00000012');g.addColorStop(1,'#00000000');if(!C.mono){c.fillStyle=g;c.fillRect(0,-T.y0,150,T.full||H);c.fillStyle=C.ink}
   small(c,m.t,576,128,27,'center',700,.75);if(m.a||m.w)small(c,m.w||m.a,576,H-112,25,'center',700,.6)}},
 {name:'두 단',top:84,end:130,x:440,w:620,sz:.8,lh:1.95,pos:'top',foot:1,min:1300,art(c,H,qs,s,m){bar(c,86,86,980,3);let y=134;for(const l of cut(m.t,34,290)){if(l)put(c,l,86,y,34,'left',700);y+=46}small(c,m.a,86,y+8,26,'left',290,.75);small(c,m.w,86,H-96,24,'left',290,.6);bar(c,86,H-60,980)}},
-{name:'표지 그림',x:86,w:980,sz:.9,lh:1.75,pos:'top',foot:1,box:f=>({top:(f?f*.46:600)+84,end:140,min:0}),art(c,H,qs,s,m,T){crop(c,qs,0,0,PW,T.top-84);small(c,m.t,86,H-84,28,'left',560);small(c,m.a,1066,H-84,28,'right',380,.7)}},
+{name:'표지 그림',x:86,w:980,sz:.9,lh:1.75,pos:'top',foot:1,box:f=>({top:(f?f*.46:600)+84,end:140,min:0}),art(c,H,qs,s,m,T){crop(c,qs,0,-T.y0,PW,T.top-84+T.y0);small(c,m.t,86,H-84,28,'left',560);small(c,m.a,1066,H-84,28,'right',380,.7)}},
 {name:'장면',x:130,w:892,sz:.74,lh:1.75,pos:'top',mid:1,foot:1,box:f=>{const b=f?Math.min(600,f*.42):600,y=f?(f-b)*.3:150;return {band:b,y,top:y+b+70,end:130}},art(c,H,qs,s,m,T){crop(c,qs,0,T.y,PW,T.band);small(c,[m.t,m.a].filter(Boolean).join('  ·  '),576,H-76,24,'center',900,.6)}},
-{name:'반반',top:130,end:210,x:500,w:572,sz:.78,lh:1.9,foot:1,min:1440,art(c,H,qs,s,m){crop(c,qs,0,0,420,H);bar(c,500,H-164,566);small(c,m.t,500,H-118,28,'left',566);small(c,m.a,500,H-78,24,'left',566,.65)}},
+{name:'반반',top:130,end:210,x:500,w:572,sz:.78,lh:1.9,foot:1,min:1440,art(c,H,qs,s,m,T){crop(c,qs,0,-T.y0,420,T.full||H);bar(c,500,H-164,566);small(c,m.t,500,H-118,28,'left',566);small(c,m.a,500,H-78,24,'left',566,.65)}},
 {name:'포스터',top:110,end:190,x:80,w:992,sz:2.3,lh:1.3,pos:'top',foot:1,fill:1,min:1440,art(c,H,qs,s,m){bar(c,80,H-136,992,6);small(c,m.t,80,H-86,30,'left',600,1,700);small(c,m.a,1072,H-86,30,'right',370)}},
 {name:'전시 라벨',top:430,end:250,x:220,w:712,sz:.68,lh:1.9,foot:1,min:1200,art(c,H,qs,s,m,T,L){const y=s+180,b=L.y+s+90;c.save();if(!C.mono){c.shadowColor='#0000002e';c.shadowBlur=60;c.shadowOffsetY=22}c.fillStyle=C.mono?'#fff':'#fcfbf8';c.fillRect(140,y,872,b-y);c.restore();
   if(C.mono){c.lineWidth=5;c.strokeRect(140,y,872,b-y)}else C.ink='#282522';c.fillStyle=c.strokeStyle=C.ink;
@@ -457,7 +457,7 @@ const CLEAN=['잡지 한 쪽','아래 정렬','책 속 한 쪽','표지 그림',
 const look=(t,f,w,r,bg,pt='none',z='m')=>({t,f,w,z,al:TPL.find(x=>x.name===t).mid?'center':'left',r,bg,pt});
 const SETS=[['조용한 밤',look('아래 정렬','ridi','n','post','ink')],['잡지 한 쪽',look('잡지 한 쪽','pretendard','n','post','stone')],['책 속 한 쪽',look('책 속 한 쪽','ridi','n','post','cream','grain')],['표지 그림',look('표지 그림','pretendard','n','post','white')],
 ['영화 장면',look('장면','ridi','n','post','ink')],['반반',look('반반','ridi','n','post','stone')],['포스터',look('포스터','pretendard','b','post','wine')],['전시 라벨',look('전시 라벨','pretendard','n','post','stone')],
-['두 단',look('두 단','pretendard','t','post','white')],['세로로 쓴 시',look('세로쓰기','ridi','n','post','cream')],['새벽 배경화면',look('여백','ridi','n','story','dawn','grain')],['네모닉 인쇄',look('기본','pretendard','b','auto','print')]];
+['두 단',look('두 단','pretendard','t','post','white')],['세로로 쓴 시',look('세로쓰기','ridi','n','post','cream')],['잠금화면',look('여백','ridi','n','lock','dawn','grain')],['네모닉 인쇄',look('기본','pretendard','b','auto','print')]];
 // 원고지 칸에 한 글자씩. 문장 사이는 한 줄 비운다
 function cells(list,n){const R=[];list.forEach((t,i)=>{if(i)R.push([]);let r=[];R.push(r);for(const ch of t){if(r.length>=n){if(/[.,?!”’」』)]/.test(ch)){r[n-1]+=ch;continue}r=[];R.push(r)}if(/\s/.test(ch)&&!r.length)continue;r.push(ch)}});return R}
 // 바탕의 무늬
@@ -508,16 +508,18 @@ function drawV(c,L,T){
 }
 // 문장들을 고른 모양대로 그린다. o는 고른 것(mk), wpx는 그림의 폭. 모양이 정해져 있으면 다 들어갈 때까지 글씨를 줄인다
 function sheet(qs,o,wpx){
-  const fix=Math.round(PW*RATIO[o.r][1]),base=TPL.find(t=>t.name===o.t),T={...base,...base.box?.(fix)},min=T.fill ? .3 : .42;FT=o.f;WT=WEIGHTS[o.w][1];C=colors(o,qs);
+  // 잠금화면은 시계와 위젯(위), 손전등과 카메라(아래) 자리를 비우고 그 사이에 그린다
+  const all=Math.round(PW*RATIO[o.r][1]),lock=o.r==='lock',y0=lock?Math.round(all*.35):0,fix=lock?Math.round(all*.5):all,base=TPL.find(t=>t.name===o.t),T={...base,...base.box?.(fix),y0,full:all},min=T.fill ? .3 : .42;FT=o.f;WT=WEIGHTS[o.w][1];C=colors(o,qs);
   let s=SIZES[o.z][1],H,L,over=false;
   if(T.vert){H=fix||1000;for(;;){L=layV(qs,o,s,T,H);if(L.wide<=T.w)break;if(!fix){H+=120;if(H>12000){over=true;break}}else if(s<=min){over=true;break}else s*=.94}}
   else{for(;;){L=lay(qs,o,s,T);if(!fix||L.y+T.end<=fix)break;if(s<=min){over=true;break}s*=.95}
     H=fix||Math.ceil(Math.max(T.min||0,L.y+T.end))}
-  const k=Math.min(wpx/PW,13000/H),cv=document.createElement('canvas');cv.width=Math.round(PW*k);cv.height=Math.round(H*k);
+  const tall=lock?all:H,k=Math.min(wpx/PW,13000/tall),cv=document.createElement('canvas');cv.width=Math.round(PW*k);cv.height=Math.round(tall*k);
   const c=cv.getContext('2d'),shift=T.vert||over||T.pos==='top'?0:(H-L.y-T.end)/(T.pos==='bottom'?1:2);c.scale(k,k);
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,C.a);g.addColorStop(1,C.b);c.fillStyle=g;c.fillRect(0,0,PW,H+2); // 높이를 반올림해도 맨 아랫줄까지 꽉 차게
+  const g=c.createLinearGradient(0,0,0,tall);g.addColorStop(0,C.a);g.addColorStop(1,C.b);c.fillStyle=g;c.fillRect(0,0,PW,tall+2); // 높이를 반올림해도 맨 아랫줄까지 꽉 차게
   c.fillStyle=c.strokeStyle=C.ink;c.lineCap=c.lineJoin='round';c.textBaseline='middle';
-  if(!C.mono)pattern(c,H,o.pt);
+  if(!C.mono)pattern(c,tall,o.pt);
+  c.translate(0,y0);
   T.art?.(c,H,qs,shift,meta(qs,o),T,L);
   c.fillStyle=c.strokeStyle=C.ink;
   if(T.vert)drawV(c,L,T);
@@ -591,7 +593,7 @@ async function mkShow(){ // 미리보기와 지금 탭의 작은 그림들
   if(n){let im=$('shot').querySelector('img');if(!im){$('shot').innerHTML='<img>';im=$('shot').firstChild}im.src=cv.toDataURL();im.alt=`${mk.t} 서식, 문장 ${n}개`}
   else $('shot').innerHTML='<p>문장 탭에서 넣을 문장을 체크해 주세요.</p>';
   $('shot').classList.toggle('roll',mk.r==='auto');
-  $('mk-save').disabled=!n||cv.over;$('mk-len').textContent=n&&cv.over?(mk.r==='auto'?'너무 길어요. 문장을 줄여 주세요':'글이 넘쳐요. 모양을 바꾸거나 문장을 줄여 주세요'):n?(mk.bg==='print'?`문장 ${n}개, 길이 ${cv.cm}cm`:`문장 ${n}개, ${RATIO[mk.r][0]}`):'';
+  $('mk-save').disabled=!n||cv.over;$('mk-len').textContent=n&&cv.over?(mk.r==='auto'?'너무 길어요. 문장을 줄여 주세요':'글이 넘쳐요. 모양을 바꾸거나 문장을 줄여 주세요'):n?(mk.bg==='print'?`문장 ${n}개, 길이 ${cv.cm}cm`:mk.r==='lock'?'시계 자리는 비워 둬요':`문장 ${n}개, ${RATIO[mk.r][0]}`):'';
   if(pane==='추천'){await ready(demo,[...new Set(SETS.map(x=>x[1].f))],6000);if(my!==mkRun)return;
     [...$('mk-set').children].forEach((b,i)=>{const s=SETS[i][1];b.setAttribute('aria-pressed',Object.keys(s).every(k=>mk[k]===s[k]));b.firstChild.src=sheet(demo,{...mk,...s},230).toDataURL()})}
   if(pane==='서식')[...$('mk-tpl').children,...$('mk-drawn').children].forEach((b,i)=>{const t=SHOW[i];b.setAttribute('aria-pressed',t===mk.t);b.firstChild.src=sheet(demo,{...mk,t,al:t===mk.t?mk.al:alignOf(t)},230).toDataURL()});
